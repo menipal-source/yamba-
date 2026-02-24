@@ -1,0 +1,21 @@
+# Sensitive files - DO NOT upload
+auth.json
+
+# Dependencies
+node_modules/
+
+# Large image files
+*.png
+*.jpg
+*.jpeg
+
+# Temporary files
+temporary screenshots/
+
+# Personal AI context
+.claude/
+CLAUDE*.md
+
+# Screenshot scripts output
+studio-size.com_.png
+www.magnitude.be_en.png

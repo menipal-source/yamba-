@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ניהול אתר — ימבה מגנטים</title>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pink:       #E8198B;
+      --pink-deep:  #B80F6E;
+      --pink-light: #F050B0;
+      --near-black: #131313;
+      --sidebar:    #1a1a1a;
+      --card:       #222222;
+      --card-hover: #2a2a2a;
+      --border:     rgba(255,255,255,0.08);
+      --text:       #ffffff;
+      --text-dim:   rgba(255,255,255,0.55);
+      --text-muted: rgba(255,255,255,0.28);
+      --green:      #22c55e;
+      --red:        #ef4444;
+      --orange:     #f97316;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 10px; -webkit-font-smoothing: antialiased; }
+    body { font-family: "Rubik", sans-serif; font-size: 1.4rem; background: var(--near-black); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
+    a { text-decoration: none; color: inherit; }
+    button { font-family: inherit; cursor: pointer; }
+    input, textarea, select { font-family: inherit; }
+
+    /* ── Top Bar ── */
+    .topbar {
+      background: var(--sidebar); border-bottom: 1px solid var(--border);
+      padding: 0 2.4rem; height: 56px;
+      display: flex; align-items: center; justify-content: space-between;
+      position: sticky; top: 0; z-index: 100; flex-shrink: 0;
+    }
+    .topbar-brand { display: flex; align-items: center; gap: 1.2rem; }
+    .topbar-brand img { height: 32px; }
+    .topbar-brand-name { font-size: 1.5rem; font-weight: 600; }
+    .topbar-brand-tag { font-size: 1.1rem; color: var(--pink-light); background: rgba(232,25,139,0.12); padding: 0.25rem 0.8rem; border-radius: 20px; }
+    .topbar-actions { display: flex; gap: 1rem; align-items: center; }
+    .btn-view-site {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      font-size: 1.3rem; font-weight: 500; color: var(--text-dim);
+      background: rgba(255,255,255,0.06); border: 1px solid var(--border);
+      padding: 0.55rem 1.4rem; border-radius: 8px;
+      transition: color 0.2s, background 0.2s;
+    }
+    .btn-view-site:hover { color: #fff; background: rgba(255,255,255,0.1); }
+    .btn-logout {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      font-size: 1.3rem; font-weight: 500; color: var(--text-muted);
+      background: transparent; border: 1px solid transparent;
+      padding: 0.55rem 1.4rem; border-radius: 8px;
+      text-decoration: none;
+      transition: color 0.2s, background 0.2s, border-color 0.2s;
+    }
+    .btn-logout:hover { color: var(--red); background: rgba(239,68,68,0.08); border-color: rgba(239,68,68,0.2); }
+    .btn-save-creds {
+      display: inline-flex; align-items: center; gap: 0.8rem;
+      background: var(--pink); color: #fff; border: none;
+      font-family: "Rubik", sans-serif; font-size: 1.4rem; font-weight: 600;
+      padding: 1rem 2.4rem; border-radius: 10px; cursor: pointer;
+      box-shadow: 0 4px 16px rgba(232,25,139,0.3);
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    }
+    .btn-save-creds:hover { background: var(--pink-deep); transform: translateY(-1px); box-shadow: 0 6px 24px rgba(232,25,139,0.45); }
+    .btn-save-creds:active { transform: translateY(0); }
+    .btn-save-creds:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+    /* ── Layout ── */
+    .layout { display: flex; flex: 1; }
+
+    /* ── Sidebar ── */
+    .sidebar {
+      width: 220px; flex-shrink: 0; background: var(--sidebar);
+      border-left: 1px solid var(--border);
+      padding: 2rem 0; position: sticky; top: 56px; height: calc(100vh - 56px);
+      overflow-y: auto;
+    }
+    .sidebar-section-title {
+      font-size: 1.0rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--text-muted); padding: 0 1.8rem; margin-bottom: 0.6rem; margin-top: 1.8rem;
+    }
+    .sidebar-section-title:first-child { margin-top: 0; }
+    .sidebar-item {
+      display: flex; align-items: center; gap: 1rem;
+      padding: 0.85rem 1.8rem; font-size: 1.35rem; font-weight: 400;
+      color: var(--text-dim); cursor: pointer; border: none; background: none; width: 100%; text-align: right;
+      transition: color 0.15s, background 0.15s;
+    }
+    .sidebar-item:hover { color: var(--text); background: rgba(255,255,255,0.04); }
+    .sidebar-item.active { color: var(--pink-light); background: rgba(232,25,139,0.08); font-weight: 500; }
+    .sidebar-item-icon { font-size: 1.6rem; flex-shrink: 0; }
+
+    /* ── Main content ── */
+    .main { flex: 1; padding: 3.2rem; max-width: 960px; }
+
+    /* ── Section panel ── */
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .panel-title {
+      font-size: 2.2rem; font-weight: 700; margin-bottom: 0.5rem;
+    }
+    .panel-subtitle {
+      font-size: 1.35rem; color: var(--text-dim); margin-bottom: 3rem;
+    }
+
+    /* ── Form elements ── */
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .form-grid.cols-1 { grid-template-columns: 1fr; }
+    .form-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+    .field { display: flex; flex-direction: column; gap: 0.7rem; }
+    .field.span-2 { grid-column: 1 / -1; }
+    label.field-label {
+      font-size: 1.2rem; font-weight: 500; color: var(--text-dim); letter-spacing: 0.03em;
+    }
+    input[type="text"], input[type="email"], input[type="tel"], input[type="number"],
+    textarea, select {
+      background: rgba(255,255,255,0.06); border: 1px solid var(--border);
+      border-radius: 8px; padding: 0.9rem 1.2rem; color: var(--text);
+      font-size: 1.4rem; outline: none; width: 100%;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--pink); background: rgba(255,255,255,0.09);
+    }
+    textarea { min-height: 100px; resize: vertical; line-height: 1.6; }
+    .field-hint { font-size: 1.1rem; color: var(--text-muted); }
+
+    /* ── Card / section divider ── */
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 2.4rem; margin-bottom: 2rem;
+    }
+    .card-title {
+      font-size: 1.5rem; font-weight: 600; margin-bottom: 2rem;
+      padding-bottom: 1.4rem; border-bottom: 1px solid var(--border);
+    }
+    .card-title .card-tag {
+      display: inline-block; font-size: 1.0rem; font-weight: 500;
+      color: var(--pink-light); background: rgba(232,25,139,0.1);
+      padding: 0.2rem 0.7rem; border-radius: 6px; margin-right: 0.8rem;
+    }
+
+    /* ── Save bar ── */
+    .save-bar {
+      position: sticky; bottom: 0; background: rgba(19,19,19,0.96);
+      backdrop-filter: blur(10px); border-top: 1px solid var(--border);
+      padding: 1.4rem 3.2rem; display: flex; align-items: center; justify-content: flex-end;
+      gap: 1.2rem; z-index: 50;
+    }
+    .btn-save {
+      display: inline-flex; align-items: center; gap: 0.8rem;
+      background: var(--pink); color: #fff; border: none;
+      font-size: 1.4rem; font-weight: 700; padding: 1rem 2.8rem; border-radius: 10px;
+      box-shadow: 0 4px 20px rgba(232,25,139,0.35);
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    }
+    .btn-save:hover { background: var(--pink-deep); box-shadow: 0 6px 28px rgba(232,25,139,0.5); transform: translateY(-1px); }
+    .btn-save:active { transform: translateY(0); }
+    .btn-save:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+    .save-hint { font-size: 1.2rem; color: var(--text-muted); }
+
+    /* ── Toast ── */
+    .toast {
+      position: fixed; bottom: 8rem; left: 50%; transform: translateX(-50%) translateY(20px);
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 1.2rem 2rem; font-size: 1.35rem; font-weight: 500;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.3s, transform 0.3s;
+      z-index: 200;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .toast.success { border-color: var(--green); color: var(--green); }
+    .toast.error { border-color: var(--red); color: var(--red); }
+
+    /* ── List editors (FAQ, Testimonials, Gallery) ── */
+    .list-editor { display: flex; flex-direction: column; gap: 1.2rem; }
+    .list-item {
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+      overflow: hidden;
+    }
+    .list-item-header {
+      display: flex; align-items: center; gap: 1rem;
+      padding: 1.4rem 1.8rem; cursor: pointer;
+      transition: background 0.15s;
+    }
+    .list-item-header:hover { background: var(--card-hover); }
+    .list-item-handle { color: var(--text-muted); font-size: 1.6rem; cursor: grab; }
+    .list-item-title { flex: 1; font-size: 1.35rem; font-weight: 500; }
+    .list-item-title .preview { font-size: 1.2rem; color: var(--text-dim); font-weight: 400; margin-top: 0.2rem; }
+    .list-item-chevron { color: var(--text-muted); font-size: 1.2rem; transition: transform 0.2s; }
+    .list-item.open .list-item-chevron { transform: rotate(180deg); }
+    .list-item-body { display: none; padding: 0 1.8rem 1.8rem; border-top: 1px solid var(--border); }
+    .list-item.open .list-item-body { display: block; padding-top: 1.8rem; }
+    .list-item-actions { display: flex; justify-content: flex-end; gap: 0.8rem; margin-top: 1.4rem; }
+    .btn-delete {
+      font-size: 1.2rem; font-weight: 500; color: var(--red);
+      background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.2);
+      padding: 0.5rem 1.2rem; border-radius: 7px;
+      transition: background 0.2s;
+    }
+    .btn-delete:hover { background: rgba(239,68,68,0.2); }
+    .btn-add {
+      display: inline-flex; align-items: center; gap: 0.7rem;
+      font-size: 1.3rem; font-weight: 500; color: var(--pink-light);
+      background: rgba(232,25,139,0.08); border: 1px solid rgba(232,25,139,0.2);
+      padding: 0.8rem 1.8rem; border-radius: 8px; margin-top: 1rem;
+      transition: background 0.2s;
+    }
+    .btn-add:hover { background: rgba(232,25,139,0.14); }
+
+    /* ── Stat row ── */
+    .stat-row { display: grid; grid-template-columns: 2fr 1fr 3fr; gap: 1.2rem; align-items: end; }
+
+    /* ── Pricing tier card ── */
+    .tier-card { border-right: 3px solid var(--pink); }
+    .tier-card.featured-card { border-right-color: #FFE500; }
+
+    /* ── Badge indicator ── */
+    .featured-badge {
+      display: inline-block; font-size: 1.0rem; padding: 0.2rem 0.7rem;
+      background: rgba(255,229,0,0.12); color: #FFE500; border-radius: 6px; margin-right: 0.5rem;
+    }
+
+    /* ── Avatar color preview ── */
+    .avatar-preview {
+      width: 40px; height: 40px; border-radius: 50%; display: inline-flex;
+      align-items: center; justify-content: center;
+      font-size: 1.8rem; font-weight: 700; color: #fff; flex-shrink: 0;
+    }
+
+    /* ── Scrollbar ── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 3px; }
+  </style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-brand">
+    <img src="brand_assets/Asset 2.png" alt="ימבה מגנטים">
+    <span class="topbar-brand-name">ניהול אתר</span>
+    <span class="topbar-brand-tag">localhost</span>
+  </div>
+  <div class="topbar-actions">
+    <a href="/" target="_blank" class="btn-view-site">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      צפייה באתר
+    </a>
+    <a href="/admin/logout" class="btn-logout">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      יציאה
+    </a>
+  </div>
+</div>
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar">
+    <p class="sidebar-section-title">ראשי</p>
+    <button class="sidebar-item active" data-panel="business">
+      <span class="sidebar-item-icon">🏢</span> פרטי עסק
+    </button>
+    <button class="sidebar-item" data-panel="hero">
+      <span class="sidebar-item-icon">🌟</span> הירו
+    </button>
+    <button class="sidebar-item" data-panel="stats">
+      <span class="sidebar-item-icon">📊</span> סטטיסטיקות
+    </button>
+
+    <p class="sidebar-section-title">תוכן</p>
+    <button class="sidebar-item" data-panel="pricing">
+      <span class="sidebar-item-icon">💰</span> חבילות ומחירים
+    </button>
+    <button class="sidebar-item" data-panel="testimonials">
+      <span class="sidebar-item-icon">💬</span> המלצות
+    </button>
+    <button class="sidebar-item" data-panel="faq">
+      <span class="sidebar-item-icon">❓</span> שאלות נפוצות
+    </button>
+    <button class="sidebar-item" data-panel="gallery">
+      <span class="sidebar-item-icon">🖼️</span> גלריה
+    </button>
+    <p class="sidebar-section-title">הגדרות</p>
+    <button class="sidebar-item" data-panel="security">
+      <span class="sidebar-item-icon">🔐</span> פרטי כניסה
+    </button>
+  </nav>
+
+  <!-- MAIN -->
+  <main class="main" id="mainContent">
+
+    <!-- ── BUSINESS ── -->
+    <section class="panel active" id="panel-business">
+      <h1 class="panel-title">פרטי עסק</h1>
+      <p class="panel-subtitle">שם, טלפון, אימייל ופרטי קשר שיופיעו בכל האתר</p>
+
+      <div class="card">
+        <div class="card-title">מידע בסיסי</div>
+        <div class="form-grid">
+          <div class="field">
+            <label class="field-label">שם העסק</label>
+            <input type="text" data-field="business.name">
+          </div>
+          <div class="field">
+            <label class="field-label">טלפון</label>
+            <input type="tel" data-field="business.phone" placeholder="050-123-4567">
+          </div>
+          <div class="field">
+            <label class="field-label">אימייל</label>
+            <input type="email" data-field="business.email" placeholder="hello@yamba.co.il">
+          </div>
+          <div class="field">
+            <label class="field-label">מספר WhatsApp (ללא +)</label>
+            <input type="text" data-field="business.whatsapp" placeholder="972501234567">
+            <span class="field-hint">לדוגמה: 972501234567</span>
+          </div>
+          <div class="field">
+            <label class="field-label">מיקום / אזורי שירות</label>
+            <input type="text" data-field="business.location" placeholder="פועלים בכל הארץ">
+          </div>
+          <div class="field">
+            <label class="field-label">תיאור קצר (footer)</label>
+            <textarea data-field="business.description" rows="3"></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── HERO ── -->
+    <section class="panel" id="panel-hero">
+      <h1 class="panel-title">סקשן הירו</h1>
+      <p class="panel-subtitle">הטקסט הראשי שמבקרים רואים כשנכנסים לאתר</p>
+
+      <div class="card">
+        <div class="card-title">טקסטים</div>
+        <div class="form-grid cols-1">
+          <div class="field">
+            <label class="field-label">Eyebrow (שורה קטנה מעל הכותרת)</label>
+            <input type="text" data-field="hero.eyebrow">
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label class="field-label">כותרת ראשית</label>
+              <input type="text" data-field="hero.heading">
+            </div>
+            <div class="field">
+              <label class="field-label">כותרת — טקסט נטוי (em)</label>
+              <input type="text" data-field="hero.headingEm">
+            </div>
+          </div>
+          <div class="field">
+            <label class="field-label">תיאור (subtitle)</label>
+            <textarea data-field="hero.subtitle" rows="3"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">תגי אמון (trust badges)</div>
+        <div class="form-grid cols-1" id="trust-badges-container"></div>
+      </div>
+    </section>
+
+    <!-- ── STATS ── -->
+    <section class="panel" id="panel-stats">
+      <h1 class="panel-title">סטטיסטיקות</h1>
+      <p class="panel-subtitle">4 המספרים שמוצגים בשורת הסטטיסטיקות</p>
+      <div id="stats-container"></div>
+    </section>
+
+    <!-- ── PRICING ── -->
+    <section class="panel" id="panel-pricing">
+      <h1 class="panel-title">חבילות ומחירים</h1>
+      <p class="panel-subtitle">עדכנו מחירים, תכולת חבילות ותאריכים פנויים</p>
+
+      <div class="card">
+        <div class="card-title">זמינות</div>
+        <div class="field">
+          <label class="field-label">הודעת זמינות (מוצגת מעל כרטיסי המחיר)</label>
+          <input type="text" data-field="pricing.availability">
+        </div>
+      </div>
+
+      <div id="pricing-tiers-container"></div>
+    </section>
+
+    <!-- ── TESTIMONIALS ── -->
+    <section class="panel" id="panel-testimonials">
+      <h1 class="panel-title">המלצות</h1>
+      <p class="panel-subtitle">ציטוטים של לקוחות מרוצים. ניתן להוסיף, לערוך ולמחוק.</p>
+      <div class="list-editor" id="testimonials-list"></div>
+      <button class="btn-add" onclick="addTestimonial()">+ הוסף המלצה</button>
+    </section>
+
+    <!-- ── FAQ ── -->
+    <section class="panel" id="panel-faq">
+      <h1 class="panel-title">שאלות נפוצות</h1>
+      <p class="panel-subtitle">שאלות ותשובות שמוצגות בסקשן FAQ. ניתן להוסיף, לערוך ולמחוק.</p>
+      <div class="list-editor" id="faq-list"></div>
+      <button class="btn-add" onclick="addFaq()">+ הוסף שאלה</button>
+    </section>
+
+    <!-- ── GALLERY ── -->
+    <section class="panel" id="panel-gallery">
+      <h1 class="panel-title">גלריה</h1>
+      <p class="panel-subtitle">תמונות האירועים המוצגות בסקשן הגלריה. ניתן להוסיף, לערוך ולמחוק.</p>
+      <div class="list-editor" id="gallery-list"></div>
+      <button class="btn-add" onclick="addGalleryItem()">+ הוסף תמונה לגלריה</button>
+    </section>
+
+    <!-- ── SECURITY ── -->
+    <section class="panel" id="panel-security">
+      <h1 class="panel-title">פרטי כניסה</h1>
+      <p class="panel-subtitle">שינוי שם משתמש וסיסמה למערכת הניהול</p>
+      <div class="card">
+        <div class="card-title">שנה פרטי כניסה</div>
+        <div class="form-grid cols-1">
+          <div class="field">
+            <label class="field-label" for="sec-current-pass">סיסמה נוכחית *</label>
+            <input type="password" id="sec-current-pass" placeholder="הזן סיסמה נוכחית לאימות">
+          </div>
+          <div class="field">
+            <label class="field-label" for="sec-new-username">שם משתמש חדש</label>
+            <input type="text" id="sec-new-username" placeholder="השאר ריק לשמירת השם הנוכחי" autocomplete="username">
+          </div>
+          <div class="field">
+            <label class="field-label" for="sec-new-pass">סיסמה חדשה</label>
+            <input type="password" id="sec-new-pass" placeholder="השאר ריק אם אין רצון לשנות" autocomplete="new-password">
+          </div>
+          <div class="field">
+            <label class="field-label" for="sec-confirm-pass">אימות סיסמה חדשה</label>
+            <input type="password" id="sec-confirm-pass" placeholder="הזן שוב את הסיסמה החדשה" autocomplete="new-password">
+          </div>
+        </div>
+        <div style="margin-top:2rem;">
+          <button class="btn-save-creds" id="btn-save-creds" onclick="saveCredentials()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            עדכן פרטי כניסה
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- SAVE BAR -->
+<div class="save-bar">
+  <span class="save-hint" id="save-hint">עשיתם שינויים? אל תשכחו לשמור.</span>
+  <button class="btn-save" id="btn-save" onclick="saveContent()">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+    שמור שינויים
+  </button>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+  let contentData = {};
+  let isDirty = false;
+
+  /* ── Utility ── */
+  function getPath(obj, path) {
+    return path.split('.').reduce((a, k) => (a && a[k] !== undefined ? a[k] : ''), obj);
+  }
+  function setPath(obj, path, val) {
+    const keys = path.split('.');
+    let cur = obj;
+    for (let i = 0; i < keys.length - 1; i++) {
+      if (!cur[keys[i]]) cur[keys[i]] = {};
+      cur = cur[keys[i]];
+    }
+    cur[keys[keys.length - 1]] = val;
+  }
+
+  function showToast(msg, type = 'success') {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.className = `toast ${type} show`;
+    setTimeout(() => el.classList.remove('show'), 3000);
+  }
+
+  function markDirty() {
+    isDirty = true;
+    document.getElementById('save-hint').textContent = '● שינויים לא שמורים';
+    document.getElementById('save-hint').style.color = 'var(--orange)';
+  }
+
+  /* ── Load data ── */
+  async function loadContent() {
+    try {
+      const r = await fetch('/api/content');
+      if (!r.ok) throw new Error('failed');
+      contentData = await r.json();
+      renderAll();
+    } catch (e) {
+      showToast('שגיאה בטעינת התוכן', 'error');
+    }
+  }
+
+  /* ── Render all sections ── */
+  function renderAll() {
+    bindSimpleFields();
+    renderTrustBadges();
+    renderStats();
+    renderPricingTiers();
+    renderTestimonials();
+    renderFaq();
+    renderGallery();
+  }
+
+  /* ── Simple fields (data-field) ── */
+  function bindSimpleFields() {
+    document.querySelectorAll('[data-field]').forEach(el => {
+      const path = el.dataset.field;
+      el.value = getPath(contentData, path) || '';
+      el.addEventListener('input', () => {
+        const type = typeof getPath(contentData, path);
+        setPath(contentData, path, type === 'number' ? Number(el.value) : el.value);
+        markDirty();
+      });
+    });
+  }
+
+  /* ── Trust badges ── */
+  function renderTrustBadges() {
+    const c = document.getElementById('trust-badges-container');
+    const badges = contentData.hero?.trustBadges || [];
+    c.innerHTML = badges.map((b, i) => `
+      <div class="field">
+        <label class="field-label">Badge ${i + 1}</label>
+        <input type="text" value="${esc(b)}" data-badge-index="${i}"
+          oninput="contentData.hero.trustBadges[${i}]=this.value; markDirty();">
+      </div>`).join('');
+  }
+
+  /* ── Stats ── */
+  function renderStats() {
+    const c = document.getElementById('stats-container');
+    const stats = contentData.stats || [];
+    c.innerHTML = stats.map((s, i) => `
+      <div class="card">
+        <div class="card-title">סטט ${i + 1}</div>
+        <div class="stat-row">
+          <div class="field">
+            <label class="field-label">${s.type === 'counter' ? 'ערך (מונה)' : 'ערך (סטטי)'}</label>
+            <input type="${s.type === 'counter' ? 'number' : 'text'}" value="${esc(s.type === 'counter' ? s.target : s.value)}"
+              oninput="${s.type === 'counter' ? `contentData.stats[${i}].target=Number(this.value)` : `contentData.stats[${i}].value=this.value`}; markDirty();">
+          </div>
+          <div class="field">
+            <label class="field-label">סיומת</label>
+            <input type="text" value="${esc(s.suffix)}"
+              oninput="contentData.stats[${i}].suffix=this.value; markDirty();">
+          </div>
+          <div class="field">
+            <label class="field-label">תווית</label>
+            <input type="text" value="${esc(s.label)}"
+              oninput="contentData.stats[${i}].label=this.value; markDirty();">
+          </div>
+        </div>
+      </div>`).join('');
+  }
+
+  /* ── Pricing tiers ── */
+  function renderPricingTiers() {
+    const c = document.getElementById('pricing-tiers-container');
+    const tiers = contentData.pricing?.tiers || [];
+    c.innerHTML = tiers.map((t, i) => `
+      <div class="card tier-card ${t.featured ? 'featured-card' : ''}">
+        <div class="card-title">
+          ${t.featured ? '<span class="featured-badge">★ מומלץ</span>' : ''}
+          חבילה ${i + 1}: ${esc(t.name)}
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label class="field-label">שם התווית (tier)</label>
+            <input type="text" value="${esc(t.tier)}"
+              oninput="contentData.pricing.tiers[${i}].tier=this.value; markDirty();">
+          </div>
+          <div class="field">
+            <label class="field-label">שם החבילה</label>
+            <input type="text" value="${esc(t.name)}"
+              oninput="contentData.pricing.tiers[${i}].name=this.value; markDirty();">
+          </div>
+          <div class="field">
+            <label class="field-label">מחיר (₪)</label>
+            <input type="number" value="${t.price}"
+              oninput="contentData.pricing.tiers[${i}].price=Number(this.value); markDirty();">
+          </div>
+          <div class="field">
+            <label class="field-label">מחיר למגנט</label>
+            <input type="text" value="${esc(t.perMagnet)}"
+              oninput="contentData.pricing.tiers[${i}].perMagnet=this.value; markDirty();">
+          </div>
+          <div class="field span-2">
+            <label class="field-label">פיצ'רים כלולים (שורה לכל פיצ'ר)</label>
+            <textarea rows="6"
+              oninput="contentData.pricing.tiers[${i}].features=this.value.split('\\n').filter(l=>l.trim()); markDirty();">${esc(t.features.join('\n'))}</textarea>
+          </div>
+          <div class="field span-2">
+            <label class="field-label">פיצ'רים לא כלולים (אפורים, שורה לכל פיצ'ר)</label>
+            <textarea rows="3"
+              oninput="contentData.pricing.tiers[${i}].mutedFeatures=this.value.split('\\n').filter(l=>l.trim()); markDirty();">${esc(t.mutedFeatures.join('\n'))}</textarea>
+          </div>
+        </div>
+      </div>`).join('');
+  }
+
+  /* ── Testimonials ── */
+  function renderTestimonials() {
+    const c = document.getElementById('testimonials-list');
+    const items = contentData.testimonials || [];
+    c.innerHTML = items.map((t, i) => `
+      <div class="list-item" id="testimonial-${i}">
+        <div class="list-item-header" onclick="toggleItem('testimonial-${i}')">
+          <span class="list-item-handle">⠿</span>
+          <div class="list-item-title">
+            ${esc(t.author)}
+            <div class="preview">${esc(t.event)} · ${esc(t.type)}</div>
+          </div>
+          <span class="list-item-chevron">▾</span>
+        </div>
+        <div class="list-item-body">
+          <div class="form-grid">
+            <div class="field">
+              <label class="field-label">שם הלקוח</label>
+              <input type="text" value="${esc(t.author)}"
+                oninput="contentData.testimonials[${i}].author=this.value; markDirty(); updateItemTitle('testimonial-${i}', this.value);">
+            </div>
+            <div class="field">
+              <label class="field-label">תווית סוג (חתונה / בר מצווה...)</label>
+              <input type="text" value="${esc(t.type)}"
+                oninput="contentData.testimonials[${i}].type=this.value; markDirty();">
+            </div>
+            <div class="field span-2">
+              <label class="field-label">ציטוט</label>
+              <textarea rows="3" oninput="contentData.testimonials[${i}].quote=this.value; markDirty();">${esc(t.quote)}</textarea>
+            </div>
+            <div class="field">
+              <label class="field-label">אירוע ותאריך</label>
+              <input type="text" value="${esc(t.event)}"
+                oninput="contentData.testimonials[${i}].event=this.value; markDirty();">
+            </div>
+            <div class="field">
+              <label class="field-label">אות Avatar</label>
+              <input type="text" maxlength="1" value="${esc(t.initial)}"
+                oninput="contentData.testimonials[${i}].initial=this.value; markDirty();">
+            </div>
+          </div>
+          <div class="list-item-actions">
+            <button class="btn-delete" onclick="deleteItem('testimonials', ${i})">🗑 מחק</button>
+          </div>
+        </div>
+      </div>`).join('');
+  }
+
+  /* ── FAQ ── */
+  function renderFaq() {
+    const c = document.getElementById('faq-list');
+    const items = contentData.faq || [];
+    c.innerHTML = items.map((item, i) => `
+      <div class="list-item" id="faq-${i}">
+        <div class="list-item-header" onclick="toggleItem('faq-${i}')">
+          <span class="list-item-handle">⠿</span>
+          <div class="list-item-title">
+            ${esc(item.question)}
+          </div>
+          <span class="list-item-chevron">▾</span>
+        </div>
+        <div class="list-item-body">
+          <div class="form-grid cols-1">
+            <div class="field">
+              <label class="field-label">שאלה</label>
+              <input type="text" value="${esc(item.question)}"
+                oninput="contentData.faq[${i}].question=this.value; markDirty(); updateItemTitle('faq-${i}', this.value);">
+            </div>
+            <div class="field">
+              <label class="field-label">תשובה</label>
+              <textarea rows="4" oninput="contentData.faq[${i}].answer=this.value; markDirty();">${esc(item.answer)}</textarea>
+            </div>
+          </div>
+          <div class="list-item-actions">
+            <button class="btn-delete" onclick="deleteItem('faq', ${i})">🗑 מחק</button>
+          </div>
+        </div>
+      </div>`).join('');
+  }
+
+  /* ── Gallery ── */
+  function renderGallery() {
+    const c = document.getElementById('gallery-list');
+    const items = contentData.gallery || [];
+    const categoryOptions = ['חתונה','בר-בת-מצווה','מסיבה','עסקי'];
+    c.innerHTML = items.map((item, i) => {
+      const thumb = item.imageUrl || '';
+      return `
+      <div class="list-item" id="gallery-${i}">
+        <div class="list-item-header" onclick="toggleItem('gallery-${i}')">
+          <span class="list-item-handle">⠿</span>
+          ${thumb ? `<img src="${esc(thumb)}" alt="" style="width:48px;height:36px;object-fit:cover;border-radius:6px;flex-shrink:0;">` : '<span style="width:48px;height:36px;background:rgba(255,255,255,0.06);border-radius:6px;display:inline-block;flex-shrink:0;"></span>'}
+          <div class="list-item-title">
+            ${esc(item.names)}
+            <div class="preview">${esc(item.tag)} · ${esc(item.date)}</div>
+          </div>
+          <span class="list-item-chevron">▾</span>
+        </div>
+        <div class="list-item-body">
+          <div class="form-grid">
+            <div class="field span-2">
+              <label class="field-label">כתובת תמונה (URL)</label>
+              <input type="text" value="${esc(item.imageUrl || '')}" placeholder="https://..."
+                oninput="contentData.gallery[${i}].imageUrl=this.value; markDirty(); renderGallery();">
+              <span class="field-hint">הכנס כתובת URL של תמונה. ניתן להשתמש בכל שירות אחסון תמונות.</span>
+            </div>
+            <div class="field">
+              <label class="field-label">שמות / כותרת</label>
+              <input type="text" value="${esc(item.names)}"
+                oninput="contentData.gallery[${i}].names=this.value; markDirty();">
+            </div>
+            <div class="field">
+              <label class="field-label">תאריך</label>
+              <input type="text" value="${esc(item.date)}" placeholder="DD.MM.YYYY"
+                oninput="contentData.gallery[${i}].date=this.value; markDirty();">
+            </div>
+            <div class="field">
+              <label class="field-label">קטגוריה (לפילטר)</label>
+              <select onchange="contentData.gallery[${i}].category=this.value; markDirty();">
+                ${categoryOptions.map(opt => `<option value="${opt}" ${item.category === opt ? 'selected' : ''}>${opt}</option>`).join('')}
+              </select>
+            </div>
+            <div class="field">
+              <label class="field-label">תגית (מוצגת על התמונה)</label>
+              <input type="text" value="${esc(item.tag)}"
+                oninput="contentData.gallery[${i}].tag=this.value; markDirty();">
+            </div>
+          </div>
+          <div class="list-item-actions">
+            <button class="btn-delete" onclick="deleteItem('gallery', ${i})">🗑 מחק</button>
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  /* ── Toggle list item ── */
+  function toggleItem(id) {
+    document.getElementById(id)?.classList.toggle('open');
+  }
+  function updateItemTitle(id, val) {
+    const el = document.querySelector(`#${id} .list-item-title`);
+    if (el) el.childNodes[0].textContent = val;
+  }
+
+  /* ── Delete item ── */
+  function deleteItem(section, idx) {
+    if (!confirm('למחוק פריט זה?')) return;
+    contentData[section].splice(idx, 1);
+    markDirty();
+    if (section === 'testimonials') renderTestimonials();
+    if (section === 'faq') renderFaq();
+    if (section === 'gallery') renderGallery();
+  }
+
+  /* ── Add items ── */
+  function addTestimonial() {
+    contentData.testimonials.push({ type: 'חתונה', quote: '', author: 'שם לקוח', event: 'אירוע · 2025', initial: '?', avatarGradient: 'linear-gradient(135deg, #E8198B, #F050B0)' });
+    markDirty();
+    renderTestimonials();
+    const last = contentData.testimonials.length - 1;
+    document.getElementById(`testimonial-${last}`)?.classList.add('open');
+    document.getElementById(`testimonial-${last}`)?.scrollIntoView({ behavior: 'smooth' });
+  }
+  function addFaq() {
+    contentData.faq.push({ question: 'שאלה חדשה', answer: '' });
+    markDirty();
+    renderFaq();
+    const last = contentData.faq.length - 1;
+    document.getElementById(`faq-${last}`)?.classList.add('open');
+    document.getElementById(`faq-${last}`)?.scrollIntoView({ behavior: 'smooth' });
+  }
+  function addGalleryItem() {
+    contentData.gallery.push({ category: 'חתונה', names: 'שם האירוע', date: '01.01.2025', tag: 'חתונה', imageUrl: '', gradientClass: 'gradient-magnet-wedding', hueRotate: '' });
+    markDirty();
+    renderGallery();
+    const last = contentData.gallery.length - 1;
+    document.getElementById(`gallery-${last}`)?.classList.add('open');
+    document.getElementById(`gallery-${last}`)?.scrollIntoView({ behavior: 'smooth' });
+  }
+
+  /* ── Save ── */
+  async function saveContent() {
+    const btn = document.getElementById('btn-save');
+    btn.disabled = true;
+    btn.textContent = 'שומר...';
+    try {
+      const r = await fetch('/api/content', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(contentData, null, 2)
+      });
+      if (!r.ok) throw new Error(await r.text());
+      isDirty = false;
+      document.getElementById('save-hint').textContent = '✓ נשמר בהצלחה';
+      document.getElementById('save-hint').style.color = 'var(--green)';
+      setTimeout(() => {
+        document.getElementById('save-hint').textContent = 'עשיתם שינויים? אל תשכחו לשמור.';
+        document.getElementById('save-hint').style.color = '';
+      }, 3000);
+      showToast('✓ האתר עודכן בהצלחה — רענן את הדף הראשי לראות שינויים', 'success');
+    } catch (e) {
+      showToast('❌ שגיאה בשמירה: ' + e.message, 'error');
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg> שמור שינויים';
+    }
+  }
+
+  /* ── Sidebar navigation ── */
+  document.querySelectorAll('.sidebar-item').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.sidebar-item').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('panel-' + btn.dataset.panel)?.classList.add('active');
+      window.scrollTo({ top: 0 });
+    });
+  });
+
+  /* ── Escape HTML ── */
+  function esc(str) {
+    return String(str || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  /* ── Change credentials ── */
+  async function saveCredentials() {
+    const currentPassword = document.getElementById('sec-current-pass').value;
+    const newUsername     = document.getElementById('sec-new-username').value.trim();
+    const newPassword     = document.getElementById('sec-new-pass').value;
+    const confirmPassword = document.getElementById('sec-confirm-pass').value;
+
+    if (!currentPassword) {
+      showToast('יש להזין את הסיסמה הנוכחית', 'error');
+      return;
+    }
+
+    const btn = document.getElementById('btn-save-creds');
+    btn.disabled = true;
+    btn.textContent = 'שומר...';
+
+    try {
+      const r = await fetch('/admin/change-credentials', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ currentPassword, newUsername, newPassword, confirmPassword }),
+      });
+      const result = await r.json();
+      if (!r.ok) throw new Error(result.error || 'שגיאה לא ידועה');
+
+      document.getElementById('sec-current-pass').value = '';
+      document.getElementById('sec-new-pass').value = '';
+      document.getElementById('sec-confirm-pass').value = '';
+      if (newUsername) document.getElementById('sec-new-username').value = '';
+
+      showToast('✓ פרטי הכניסה עודכנו בהצלחה', 'success');
+    } catch (e) {
+      showToast('❌ ' + e.message, 'error');
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> עדכן פרטי כניסה';
+    }
+  }
+
+  /* ── Warn on unsaved changes ── */
+  window.addEventListener('beforeunload', e => {
+    if (isDirty) { e.preventDefault(); e.returnValue = ''; }
+  });
+
+  /* ── Init ── */
+  loadContent();
+</script>
+</body>
+</html>

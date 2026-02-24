@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>כניסה — ניהול אתר</title>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pink:       #E8198B;
+      --pink-deep:  #B80F6E;
+      --pink-light: #F050B0;
+      --near-black: #131313;
+      --card:       #222222;
+      --border:     rgba(255,255,255,0.08);
+      --text:       #ffffff;
+      --text-dim:   rgba(255,255,255,0.55);
+      --red:        #ef4444;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 10px; -webkit-font-smoothing: antialiased; }
+    body {
+      font-family: "Rubik", sans-serif;
+      font-size: 1.4rem;
+      background: var(--near-black);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .login-box {
+      width: 100%;
+      max-width: 400px;
+      padding: 0 2rem;
+    }
+
+    .login-brand {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    .login-brand-name {
+      display: block;
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+    }
+    .login-brand-tag {
+      font-size: 1.2rem;
+      color: var(--pink-light);
+      background: rgba(232,25,139,0.12);
+      padding: 0.3rem 1rem;
+      border-radius: 20px;
+    }
+
+    .login-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 3rem;
+    }
+
+    .login-title {
+      font-size: 1.9rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    .login-subtitle {
+      font-size: 1.3rem;
+      color: var(--text-dim);
+      margin-bottom: 2.5rem;
+    }
+
+    .error-msg {
+      background: rgba(239,68,68,0.1);
+      border: 1px solid rgba(239,68,68,0.3);
+      border-radius: 8px;
+      padding: 1rem 1.4rem;
+      font-size: 1.3rem;
+      color: var(--red);
+      margin-bottom: 2rem;
+      display: none;
+    }
+    .error-msg.visible { display: block; }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      margin-bottom: 1.8rem;
+    }
+    .field-label {
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: var(--text-dim);
+    }
+    input[type="text"],
+    input[type="password"] {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem 1.2rem;
+      color: var(--text);
+      font-size: 1.4rem;
+      font-family: "Rubik", sans-serif;
+      outline: none;
+      width: 100%;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    input:focus {
+      border-color: var(--pink);
+      background: rgba(255,255,255,0.09);
+    }
+
+    .btn-login {
+      width: 100%;
+      background: var(--pink);
+      color: #fff;
+      border: none;
+      font-family: "Rubik", sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      padding: 1.1rem;
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(232,25,139,0.35);
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      margin-top: 0.5rem;
+    }
+    .btn-login:hover {
+      background: var(--pink-deep);
+      box-shadow: 0 6px 28px rgba(232,25,139,0.5);
+      transform: translateY(-1px);
+    }
+    .btn-login:active { transform: translateY(0); }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 3px; }
+  </style>
+</head>
+<body>
+
+<div class="login-box">
+
+  <div class="login-brand">
+    <span class="login-brand-name">ניהול אתר</span>
+    <span class="login-brand-tag">localhost</span>
+  </div>
+
+  <div class="login-card">
+    <div class="login-title">כניסה למערכת</div>
+    <div class="login-subtitle">הזינו את פרטי הגישה שלכם</div>
+
+    <div class="error-msg" id="error-msg">שם משתמש או סיסמה שגויים. נסו שוב.</div>
+
+    <form method="POST" action="/admin/login">
+      <div class="field">
+        <label class="field-label" for="username">שם משתמש</label>
+        <input
+          type="text"
+          id="username"
+          name="username"
+          autocomplete="username"
+          autofocus
+          required
+        >
+      </div>
+      <div class="field">
+        <label class="field-label" for="password">סיסמה</label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          autocomplete="current-password"
+          required
+        >
+      </div>
+      <button type="submit" class="btn-login">כניסה</button>
+    </form>
+  </div>
+
+</div>
+
+<script>
+  if (new URLSearchParams(location.search).get('error') === '1') {
+    document.getElementById('error-msg').classList.add('visible');
+  }
+</script>
+</body>
+</html>
