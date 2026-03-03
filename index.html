@@ -4,6 +4,32 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ימבה מגנטים — הרגע שלך. לנצח.</title>
+  <meta name="description" content="ימבה מגנטים — מגנטים מודפסים מהרגע לאירוע שלכם. חתונות, בר ובת מצווה, מסיבות ועוד. איכות פרמיום, הגעה לכל הארץ.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://yambamagnetim.co.il/">
+
+  <!-- Open Graph -->
+  <meta property="og:type"        content="website">
+  <meta property="og:locale"      content="he_IL">
+  <meta property="og:site_name"   content="ימבה מגנטים">
+  <meta property="og:url"         content="https://yambamagnetim.co.il/">
+  <meta property="og:title"       content="ימבה מגנטים — הרגע שלך. לנצח.">
+  <meta property="og:description" content="מגנטים מודפסים מהרגע לאירוע שלכם. חתונות, בר ובת מצווה, מסיבות ועוד. איכות פרמיום, הגעה לכל הארץ.">
+  <meta property="og:image"       content="https://yambamagnetim.co.il/images/og/home-og.jpg">
+  <meta property="og:image:width"  content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt"    content="ימבה מגנטים — מגנטים מודפסים לאירועים">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card"        content="summary_large_image">
+  <meta name="twitter:title"       content="ימבה מגנטים — הרגע שלך. לנצח.">
+  <meta name="twitter:description" content="מגנטים מודפסים מהרגע לאירוע שלכם. חתונות, בר ובת מצווה, מסיבות ועוד.">
+  <meta name="twitter:image"       content="https://yambamagnetim.co.il/images/og/home-og.jpg">
+
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.json">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
@@ -329,6 +355,21 @@
       display: inline-flex; align-items: center; gap: 0.6rem; transition: gap 0.2s;
     }
     .product-tile:hover .product-tile-link { gap: 1.2rem; }
+    .tile-svg-icon {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 72px; height: 72px;
+      stroke: rgba(255,255,255,0.92); fill: none;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+      filter: drop-shadow(0 2px 10px rgba(0,0,0,0.3));
+      pointer-events: none; z-index: 1;
+    }
+    .seo-text-section { background: var(--cream); padding: clamp(6rem,10vw,10rem) var(--container-padding); }
+    .seo-text-section h2 { font-size: clamp(2.4rem,3.5vw,3.6rem); font-weight: 800; color: var(--charcoal); margin-bottom: 4rem; letter-spacing: -0.02em; }
+    .seo-text-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 4rem; }
+    .seo-text-col h3 { font-size: 1.8rem; font-weight: 700; color: var(--pink); margin-bottom: 1.2rem; }
+    .seo-text-col p { font-size: 1.5rem; line-height: 1.75; color: rgba(26,15,15,0.7); }
+    @media (max-width: 900px) { .seo-text-grid { grid-template-columns: 1fr; gap: 2.8rem; } }
     @media (max-width: 900px) { .products-grid { grid-template-columns: 1fr 1fr; } }
     @media (max-width: 600px) {
       .products-grid { grid-template-columns: 1fr; }
@@ -1024,8 +1065,128 @@
 
     .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
   </style>
+
+  <!-- Schema.org Structured Data -->
+  <script type="application/ld+json">
+  [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "ימבה מגנטים",
+      "url": "https://yambamagnetim.co.il",
+      "inLanguage": "he",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://yambamagnetim.co.il/search?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "name": "ימבה מגנטים",
+      "url": "https://yambamagnetim.co.il",
+      "logo": "https://yambamagnetim.co.il/images/logo.png",
+      "image": "https://yambamagnetim.co.il/images/og/home-og.jpg",
+      "description": "מגנטים מודפסים לאירועים — חתונות, בר ובת מצווה, מסיבות. צילום והדפסה מיידית תוך 60 שניות.",
+      "telephone": "+972544303339",
+      "email": "yambamagnetim@gmail.com",
+      "areaServed": {
+        "@type": "Country",
+        "name": "Israel"
+      },
+      "availableLanguage": "Hebrew",
+      "priceRange": "₪₪",
+      "sameAs": [
+        "https://www.instagram.com/yamba.magnets",
+        "https://www.facebook.com/yamba.magnets",
+        "https://www.tiktok.com/@yamba.magnets"
+      ]
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "כמה זמן לוקח להדפיס מגנט?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "תוך 60 שניות בלבד מרגע הצילום — האורח מצטלם, ותוך דקה מקבל מגנט מוגמר ישירות מהמדפסת. אין המתנה, אין תורים ארוכים."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "מה גודל המגנט?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "המגנטים שלנו בגודל כרטיס אשראי — 85×55 מ\"מ. עובי המגנט 0.5 מ\"מ כך שהוא שטוח ונוח לאחסון. אפשר גם להזמין גדלים אחרים — פנו אלינו לפרטים."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "האם ניתן לעצב את המגנט לנושא האירוע?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "כן! כל מגנט מעוצב אישית לאירוע שלכם — עם שם, תאריך, לוגו או נושא. שולחים לכם הדמיה לאישור לפני האירוע, ואפשר לעשות כמה תיקונים עד שיהיה מושלם."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "כמה מגנטים כלולים בכל חבילה?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "חבילת מסיבה — 100 מגנטים. חבילת בר/בת מצווה — 150 מגנטים. חבילת חתונה — 200 מגנטים. ניתן להוסיף מגנטים נוספים ב-5 ₪ למגנט."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "האם אתם מגיעים לכל הארץ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "כן! פועלים בכל הארץ. נסיעות במרכז (תל אביב, ירושלים, הרצליה, פתח תקווה) כלולות בחבילות הבסיסיות. לאירועים בצפון/דרום יש תוספת נסיעה קטנה — פנו לפרטים."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "מה קורה אם יש תקלה טכנית?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "בחבילות הבר/בת מצווה והחתונה אנחנו מגיעים עם ציוד גיבוי מלא. לא היה מקרה עד היום שאירוע עצר בגלל בעיה טכנית — אבל אנחנו מוכנים לכל תרחיש."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "מה קורה אם אני מבטל את האירוע?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ביטול עד 14 יום לפני האירוע — החזר מלא. ביטול 7–14 יום מראש — דמי ביטול של 20%. ביטול פחות מ-7 ימים — 50% החזר. במקרה של חירום אישי נדון בכל מקרה לגופו."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "האם אפשר לקבל עיצוב לפני האירוע לאישור?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "בהחלט! בכל חבילה שולחים לכם הדמיה דיגיטלית של המגנט לאישור לפני האירוע — חינם לחלוטין. אפשר לבקש שינויים עד שיהיה בדיוק כמו שרציתם. אין הגבלה על מספר התיקונים."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "כמה זמן לפני האירוע צריך להזמין?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "מומלץ להזמין לפחות 3–4 שבועות מראש כדי שיהיה זמן לעיצוב ואישור. בעונת השיא (מרץ–נובמבר) ייתכנו תאריכים תפוסים — ככל שתזמינו מוקדם יותר, כך תבטיחו את התאריך שלכם."
+          }
+        }
+      ]
+    }
+  ]
+  </script>
 </head>
 <body>
+
+<a href="#main" class="skip-link">דלג לתוכן הראשי</a>
 
 <!-- NAV -->
 <nav class="nav" id="mainNav">
@@ -1034,12 +1195,13 @@
   </a>
   <div class="nav-right">
     <ul class="nav-links">
-      <li><a href="#packages">חבילות</a></li>
-      <li><a href="#gallery">גלריה</a></li>
-      <li><a href="#pricing">מחירים</a></li>
+      <li><a href="packages.html">חבילות</a></li>
+      <li><a href="gallery.html">גלריה</a></li>
+      <li><a href="pricing.html">מחירים</a></li>
       <li><a href="#how-it-works">איך זה עובד</a></li>
       <li><a href="#faq">שאלות נפוצות</a></li>
-      <li><a href="#contact">צור קשר</a></li>
+      <li><a href="blog.html">בלוג</a></li>
+      <li><a href="contact.html">צור קשר</a></li>
     </ul>
     <div class="nav-lang">
       <a href="#" class="active">HE</a><span>|</span><a href="#">EN</a><span>|</span><a href="#">AR</a>
@@ -1052,12 +1214,13 @@
 
 <div class="nav-mobile" id="navMobile">
   <nav class="nav-mobile-links">
-    <a href="#packages">חבילות</a>
-    <a href="#gallery">גלריה</a>
-    <a href="#pricing">מחירים</a>
+    <a href="packages.html">חבילות</a>
+    <a href="gallery.html">גלריה</a>
+    <a href="pricing.html">מחירים</a>
     <a href="#how-it-works">איך זה עובד</a>
     <a href="#faq">שאלות נפוצות</a>
-    <a href="#contact">צור קשר</a>
+    <a href="blog.html">בלוג</a>
+    <a href="contact.html">צור קשר</a>
   </nav>
   <div class="nav-mobile-foot">
     <span>© 2024 ימבה מגנטים</span>
@@ -1065,6 +1228,8 @@
   </div>
 </div>
 
+
+<main id="main">
 
 <!-- HERO -->
 <section class="hero">
@@ -1080,7 +1245,7 @@
       </a>
       <a href="#gallery" class="hero-cta-secondary">לגלריה ←</a>
     </div>
-    <div class="hero-trust">
+    <div class="hero-trust" data-cms-section="trustBadges">
       <span class="hero-trust-badge">✓ 500+ אירועים מוצלחים</span>
       <span class="hero-trust-badge">★ 4.9 דירוג ממוצע</span>
       <span class="hero-trust-badge">⚡ מגנט תוך 60 שניות</span>
@@ -1132,7 +1297,7 @@
         <p class="product-card-label">החבילה הפופולרית</p>
         <h3 class="product-card-name">חבילת חתונה</h3>
         <p class="product-card-desc">צילום מלא באירוע, עיצוב אישי, 200 מגנטים ממותגים, מדפסת פרמיום וצלם מקצועי — הכל כלול, הכל על המקום.</p>
-        <a href="#pricing" class="link-underline link-underline-dark">
+        <a href="pricing.html" class="link-underline link-underline-dark">
           <span>←</span> לפרטי החבילה
         </a>
       </div>
@@ -1148,26 +1313,72 @@
       <p class="section-label">החבילות שלנו</p>
       <h2>חבילה מושלמת<br><em>לכל אירוע</em></h2>
     </div>
-    <a href="#pricing" class="link-underline link-underline-dark"><span>←</span> לטבלת מחירים</a>
+    <a href="pricing.html" class="link-underline link-underline-dark"><span>←</span> לטבלת מחירים</a>
   </div>
   <div class="products-grid">
     <div class="product-tile reveal reveal-delay-1">
-      <div class="product-tile-img"><div class="gradient-magnet-wedding"></div></div>
+      <div class="product-tile-img">
+        <div class="gradient-magnet-wedding"></div>
+        <!-- Wedding rings icon -->
+        <svg class="tile-svg-icon" viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="22" cy="32" r="13"/>
+          <circle cx="42" cy="32" r="13"/>
+          <path d="M12 24a13 13 0 0110 16M42 24a13 13 0 0110 16" opacity="0.4"/>
+        </svg>
+      </div>
       <h3 class="product-tile-name">חתונה</h3>
       <p class="product-tile-sub">עיצוב אישי + 200 מגנטים ממותגים</p>
-      <a href="#pricing" class="product-tile-link"><span>←</span> לפרטים</a>
+      <a href="pricing.html" class="product-tile-link"><span>←</span> לפרטים</a>
     </div>
     <div class="product-tile reveal reveal-delay-2">
-      <div class="product-tile-img"><div class="gradient-magnet-bar"></div></div>
+      <div class="product-tile-img">
+        <div class="gradient-magnet-bar"></div>
+        <!-- Star of David icon -->
+        <svg class="tile-svg-icon" viewBox="0 0 64 64" aria-hidden="true">
+          <polygon points="32,6 56,50 8,50"/>
+          <polygon points="32,58 8,14 56,14"/>
+        </svg>
+      </div>
       <h3 class="product-tile-name">בר / בת מצווה</h3>
       <p class="product-tile-sub">150 מגנטים + עיצוב מותאם לנושא</p>
-      <a href="#pricing" class="product-tile-link"><span>←</span> לפרטים</a>
+      <a href="pricing.html" class="product-tile-link"><span>←</span> לפרטים</a>
     </div>
     <div class="product-tile reveal reveal-delay-3">
-      <div class="product-tile-img"><div class="gradient-magnet-party"></div></div>
+      <div class="product-tile-img">
+        <div class="gradient-magnet-party"></div>
+        <!-- Balloon / party icon -->
+        <svg class="tile-svg-icon" viewBox="0 0 64 64" aria-hidden="true">
+          <ellipse cx="32" cy="22" rx="14" ry="17"/>
+          <path d="M32 39 Q28 46 30 52 Q32 58 34 54"/>
+          <path d="M21 13 Q16 5 10 12"/>
+          <path d="M43 13 Q48 5 54 12"/>
+          <circle cx="22" cy="10" r="1.5" fill="currentColor" stroke="none"/>
+          <circle cx="42" cy="10" r="1.5" fill="currentColor" stroke="none"/>
+        </svg>
+      </div>
       <h3 class="product-tile-name">אירועים ומסיבות</h3>
       <p class="product-tile-sub">מגנטים ממותגים לכל אירוע</p>
-      <a href="#pricing" class="product-tile-link"><span>←</span> לפרטים</a>
+      <a href="pricing.html" class="product-tile-link"><span>←</span> לפרטים</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- SEO TEXT SECTION -->
+<section class="seo-text-section reveal">
+  <h2>מגנטים מודפסים לאירועים — כל מה שצריך לדעת</h2>
+  <div class="seo-text-grid">
+    <div class="seo-text-col">
+      <h3>מגנטים לחתונות</h3>
+      <p>מגנט לחתונה הוא מתנת זיכרון שנשארת לכל האורחים שנים קדימה. אנחנו מגיעים לאולם עם ציוד צילום מקצועי, מצלמים את הזוג והאורחים, ומדפיסים מגנט מעוצב אישית תוך 60 שניות. כל מגנט ממותג עם שמות הזוג, התאריך ועיצוב מותאם לנושא החתונה — ציפוי UV עמיד שמחזיק על המקרר 5+ שנים.</p>
+    </div>
+    <div class="seo-text-col">
+      <h3>מגנטים לבר ובת מצווה</h3>
+      <p>מגנט לבר מצווה ולבת מצווה הוא רעיון מקורי שכל הילדים והמשפחות מתלהבים ממנו. המגנט מעוצב בנושא האירוע — כוכבים, פנינים, ספורט, מוסיקה או כל נושא אחר שתבחרו. האורחים הצעירים מצטלמים, מקבלים מגנט אישי ברגע, ויזכרו את האירוע לאורך שנים.</p>
+    </div>
+    <div class="seo-text-col">
+      <h3>הדפסה מיידית באירוע</h3>
+      <p>הטכנולוגיה שלנו מבוססת על מדפסות sublimation פרמיום שמדפיסות מגנט תוך 45–60 שניות. אין המתנה, אין תורים. הצוות שלנו מגיע עם ציוד גיבוי מלא, מגדיר סטודיו צילום מקצועי בתוך האולם, ומבטיח שכל אורח יצא עם מגנט יפה ביד — גם אם מדובר ב-300 אורחים.</p>
     </div>
   </div>
 </section>
@@ -1180,7 +1391,7 @@
       <p class="section-label">הגלריה שלנו</p>
       <h2>מגנטים מכל<br><em>האירועים</em></h2>
     </div>
-    <a href="#contact" class="link-underline link-underline-light"><span>←</span> לקבלת הצעת מחיר</a>
+    <a href="contact.html" class="link-underline link-underline-light"><span>←</span> לקבלת הצעת מחיר</a>
   </div>
   <div class="gallery-filters">
     <button class="gallery-filter-btn active" data-filter="all">הכל</button>
@@ -1348,7 +1559,7 @@
           </div>
         </div>
       </div>
-      <a href="#contact" class="link-underline link-underline-light"><span>←</span> לקבלת הצעת מחיר</a>
+      <a href="contact.html" class="link-underline link-underline-light"><span>←</span> לקבלת הצעת מחיר</a>
     </div>
     <div class="comfort-img reveal reveal-delay-2">
       <div class="comfort-img-visual" style="aspect-ratio: auto; padding: 0;">
@@ -1386,7 +1597,7 @@
 <!-- RED STRIP -->
 <div class="red-strip reveal">
   <p>"כי כל חיוך ראוי להישמר —<br>על המקרר שלכם"</p>
-  <a href="#contact"><span>←</span> בקשו הצעת מחיר חינם</a>
+  <a href="contact.html"><span>←</span> בקשו הצעת מחיר חינם</a>
 </div>
 
 
@@ -1423,7 +1634,7 @@
         <li class="muted">גיבוי ציוד</li>
         <li class="muted">צלם שני</li>
       </ul>
-      <a href="#contact" class="pricing-cta">הזמינו עכשיו</a>
+      <a href="contact.html" class="pricing-cta">הזמינו עכשיו</a>
       <div class="pricing-guarantee">
         <span>🔒 תשלום מאובטח</span>
         <span>✓ ביטול חינם</span>
@@ -1450,7 +1661,7 @@
         <li>גיבוי ציוד מלא</li>
         <li class="muted">צלם שני</li>
       </ul>
-      <a href="#contact" class="pricing-cta">הזמינו עכשיו</a>
+      <a href="contact.html" class="pricing-cta">הזמינו עכשיו</a>
       <div class="pricing-guarantee">
         <span>🔒 תשלום מאובטח</span>
         <span>✓ ביטול חינם</span>
@@ -1476,7 +1687,7 @@
         <li>גיבוי ציוד מלא</li>
         <li>צלם שני</li>
       </ul>
-      <a href="#contact" class="pricing-cta">הזמינו עכשיו</a>
+      <a href="contact.html" class="pricing-cta">הזמינו עכשיו</a>
       <div class="pricing-guarantee">
         <span>🔒 תשלום מאובטח</span>
         <span>✓ ביטול חינם</span>
@@ -1648,7 +1859,7 @@
       <p class="section-label">שאלות נפוצות</p>
       <h2>יש לכם<br><em>שאלות?</em></h2>
       <p>אספנו את השאלות הנפוצות ביותר. לא מצאתם תשובה? כתבו לנו ישירות.</p>
-      <a href="#contact" class="link-underline link-underline-light"><span>←</span> לצור קשר</a>
+      <a href="contact.html" class="link-underline link-underline-light"><span>←</span> לצור קשר</a>
     </div>
     <div class="faq-list reveal reveal-delay-1" data-cms-section="faq">
 
@@ -1824,27 +2035,27 @@
     <div class="footer-col">
       <h4>שירותים</h4>
       <ul>
-        <li><a href="#packages">לאירועים</a></li>
-        <li><a href="#packages">לחתונות</a></li>
-        <li><a href="#packages">לבר / בת מצווה</a></li>
-        <li><a href="#packages">לימי הולדת</a></li>
-        <li><a href="#packages">לאירועים עסקיים</a></li>
+        <li><a href="packages.html">לאירועים</a></li>
+        <li><a href="packages.html">לחתונות</a></li>
+        <li><a href="packages.html">לבר / בת מצווה</a></li>
+        <li><a href="packages.html">לימי הולדת</a></li>
+        <li><a href="packages.html">לאירועים עסקיים</a></li>
       </ul>
     </div>
     <div class="footer-col">
       <h4>אודות</h4>
       <ul>
         <li><a href="#about">הסיפור שלנו</a></li>
-        <li><a href="#gallery">גלריה</a></li>
+        <li><a href="gallery.html">גלריה</a></li>
         <li><a href="#testimonials">המלצות</a></li>
         <li><a href="#faq">שאלות נפוצות</a></li>
-        <li><a href="#contact">קריירה</a></li>
+        <li><a href="contact.html">קריירה</a></li>
       </ul>
     </div>
     <div class="footer-col">
       <h4>תמיכה</h4>
       <ul>
-        <li><a href="#contact">צור קשר</a></li>
+        <li><a href="contact.html">צור קשר</a></li>
         <li><a href="#faq">שאלות נפוצות</a></li>
         <li><a href="#">מדיניות ביטול</a></li>
         <li><a href="#">אחריות למוצר</a></li>
@@ -1852,25 +2063,45 @@
       </ul>
     </div>
     <div class="footer-col">
-      <h4>עקוב</h4>
-      <ul>
-        <li><a href="#">אינסטגרם</a></li>
-        <li><a href="#">פייסבוק</a></li>
-        <li><a href="#">טיקטוק</a></li>
-        <li><a href="#">ניוזלטר</a></li>
+      <h4>פרטי קשר</h4>
+      <ul class="footer-contact-list">
+        <li>
+          <a href="tel:054-430-3339" class="footer-contact-link">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.72 19.79 19.79 0 01.04 1.1 2 2 0 012 .04h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg>
+            054-430-3339
+          </a>
+        </li>
+        <li>
+          <a href="mailto:yambamagnetim@gmail.com" class="footer-contact-link">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg>
+            yambamagnetim@gmail.com
+          </a>
+        </li>
+        <li>
+          <span class="footer-contact-item">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            פועלים בכל הארץ
+          </span>
+        </li>
+        <li>
+          <a href="https://wa.me/972544303339" class="footer-contact-link footer-contact-wa" target="_blank" rel="noopener">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            ווטסאפ
+          </a>
+        </li>
       </ul>
     </div>
   </div>
   <div class="footer-bottom">
-    <p class="footer-copy">© 2024 ימבה מגנטים. כל הזכויות שמורות.</p>
+    <p class="footer-copy">© 2026 ימבה מגנטים. כל הזכויות שמורות.</p>
     <div class="footer-legal">
-      <a href="#">מדיניות פרטיות</a>
-      <a href="#">הגדרות עוגיות</a>
-      <a href="#">תנאי שימוש</a>
+      <a href="pages/legal/privacy.html">מדיניות פרטיות</a>
+      <a href="pages/legal/terms.html">תנאי שימוש</a>
     </div>
   </div>
 </footer>
 
+</main>
 
 <!-- STICKY CTA BAR -->
 <div class="sticky-cta" id="stickyCta">
@@ -1879,7 +2110,7 @@
     <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
     <span>ווטסאפ</span>
   </a>
-  <a href="#contact" class="sticky-cta-btn"><span>←</span> הצעת מחיר</a>
+  <a href="contact.html" class="sticky-cta-btn"><span>←</span> הצעת מחיר</a>
   <button class="sticky-cta-close" id="stickyClosed" aria-label="סגור">×</button>
 </div>
 

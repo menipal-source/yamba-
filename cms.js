@@ -104,6 +104,26 @@
     }).join('');
   }
 
+  function renderTrustBadges(badges) {
+    return (badges || []).map(b => `<span class="hero-trust-badge">${esc(b)}</span>`).join('');
+  }
+
+  function renderBlogPosts(posts) {
+    return (posts || []).map(p => {
+      const dateLine = '📅 ' + esc(p.date) + ' · ⏱ ' + esc(String(p.readTime)) + ' דקות קריאה'
+        + (p.extra ? ' · ' + esc(p.extra) : '');
+      return `
+    <div class="content-hub-card" data-type="${esc(p.type)}">
+      <div class="card-icon">${p.icon}</div>
+      <span class="card-type">${esc(p.typeLabel)}</span>
+      <h3>${esc(p.title)}</h3>
+      <p>${esc(p.description)}</p>
+      <a href="${esc(p.url)}" class="card-cta">${esc(p.ctaText)}</a>
+      <div class="card-date">${dateLine}</div>
+    </div>`;
+    }).join('');
+  }
+
   function renderStats(stats) {
     const delays = ['', 'reveal-delay-1', 'reveal-delay-2', 'reveal-delay-3'];
     return stats.map((s, i) => {
@@ -145,11 +165,13 @@
   /* ── Array sections ─────────────────────────── */
   function applySections(data) {
     const sections = {
-      'pricing': () => renderPricing(data.pricing.tiers),
+      'pricing':      () => renderPricing(data.pricing.tiers),
       'testimonials': () => renderTestimonials(data.testimonials),
-      'faq': () => renderFAQ(data.faq),
-      'gallery': () => renderGallery(data.gallery),
-      'stats': () => renderStats(data.stats)
+      'faq':          () => renderFAQ(data.faq),
+      'gallery':      () => renderGallery(data.gallery),
+      'stats':        () => renderStats(data.stats),
+      'trustBadges':  () => renderTrustBadges(data.hero.trustBadges),
+      'blogPosts':    () => renderBlogPosts(data.blogPosts)
     };
 
     document.querySelectorAll('[data-cms-section]').forEach(el => {
@@ -158,6 +180,19 @@
         el.innerHTML = sections[key]();
       }
     });
+
+    // Update blog filter button counts if blog grid is on this page
+    if (data.blogPosts && document.querySelector('[data-cms-section="blogPosts"]')) {
+      const total    = data.blogPosts.length;
+      const guides   = data.blogPosts.filter(p => p.type === 'guide').length;
+      const articles = data.blogPosts.filter(p => p.type === 'article').length;
+      const btnAll     = document.querySelector('.blog-filter-btn[data-filter="all"]');
+      const btnGuide   = document.querySelector('.blog-filter-btn[data-filter="guide"]');
+      const btnArticle = document.querySelector('.blog-filter-btn[data-filter="article"]');
+      if (btnAll)     btnAll.textContent     = 'הכל (' + total + ')';
+      if (btnGuide)   btnGuide.textContent   = '📖 מדריכים (' + guides + ')';
+      if (btnArticle) btnArticle.textContent = '📄 מאמרים (' + articles + ')';
+    }
   }
 
   /* ── Re-attach JS behaviours after re-render ── */

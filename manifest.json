@@ -1,0 +1,22 @@
+{
+  "name": "ימבה מגנטים",
+  "short_name": "ימבה",
+  "description": "צילום מגנטים לאירועים וחתונות — מגיעים אליכם, מצלמים ומדפיסים ברגע",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1B1B1B",
+  "theme_color": "#E8198B",
+  "lang": "he",
+  "dir": "rtl",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/brand_assets/yamba-brand.png",
+      "sizes": "any",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["business", "photography"],
+  "related_applications": []
+}

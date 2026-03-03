@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ניהול אתר — ימבה מגנטים</title>
+  <meta name="robots" content="noindex, nofollow">
   <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -266,20 +267,12 @@
 
   <!-- SIDEBAR -->
   <nav class="sidebar">
-    <p class="sidebar-section-title">ראשי</p>
-    <button class="sidebar-item active" data-panel="business">
-      <span class="sidebar-item-icon">🏢</span> פרטי עסק
-    </button>
-    <button class="sidebar-item" data-panel="hero">
+    <p class="sidebar-section-title">דף הבית</p>
+    <button class="sidebar-item active" data-panel="hero">
       <span class="sidebar-item-icon">🌟</span> הירו
     </button>
     <button class="sidebar-item" data-panel="stats">
       <span class="sidebar-item-icon">📊</span> סטטיסטיקות
-    </button>
-
-    <p class="sidebar-section-title">תוכן</p>
-    <button class="sidebar-item" data-panel="pricing">
-      <span class="sidebar-item-icon">💰</span> חבילות ומחירים
     </button>
     <button class="sidebar-item" data-panel="testimonials">
       <span class="sidebar-item-icon">💬</span> המלצות
@@ -287,9 +280,30 @@
     <button class="sidebar-item" data-panel="faq">
       <span class="sidebar-item-icon">❓</span> שאלות נפוצות
     </button>
+
+    <p class="sidebar-section-title">דף הגלריה</p>
     <button class="sidebar-item" data-panel="gallery">
       <span class="sidebar-item-icon">🖼️</span> גלריה
     </button>
+
+    <p class="sidebar-section-title">חבילות ומחירים</p>
+    <button class="sidebar-item" data-panel="pricing">
+      <span class="sidebar-item-icon">💰</span> חבילות ומחירים
+    </button>
+
+    <p class="sidebar-section-title">דף צור קשר</p>
+    <button class="sidebar-item" data-panel="contact">
+      <span class="sidebar-item-icon">📞</span> פרטי צור קשר
+    </button>
+    <button class="sidebar-item" data-panel="business">
+      <span class="sidebar-item-icon">🏢</span> פרטי עסק
+    </button>
+
+    <p class="sidebar-section-title">דף הבלוג</p>
+    <button class="sidebar-item" data-panel="blog">
+      <span class="sidebar-item-icon">📝</span> מאמרי בלוג
+    </button>
+
     <p class="sidebar-section-title">הגדרות</p>
     <button class="sidebar-item" data-panel="security">
       <span class="sidebar-item-icon">🔐</span> פרטי כניסה
@@ -300,7 +314,7 @@
   <main class="main" id="mainContent">
 
     <!-- ── BUSINESS ── -->
-    <section class="panel active" id="panel-business">
+    <section class="panel" id="panel-business">
       <h1 class="panel-title">פרטי עסק</h1>
       <p class="panel-subtitle">שם, טלפון, אימייל ופרטי קשר שיופיעו בכל האתר</p>
 
@@ -337,7 +351,7 @@
     </section>
 
     <!-- ── HERO ── -->
-    <section class="panel" id="panel-hero">
+    <section class="panel active" id="panel-hero">
       <h1 class="panel-title">סקשן הירו</h1>
       <p class="panel-subtitle">הטקסט הראשי שמבקרים רואים כשנכנסים לאתר</p>
 
@@ -416,6 +430,41 @@
       <p class="panel-subtitle">תמונות האירועים המוצגות בסקשן הגלריה. ניתן להוסיף, לערוך ולמחוק.</p>
       <div class="list-editor" id="gallery-list"></div>
       <button class="btn-add" onclick="addGalleryItem()">+ הוסף תמונה לגלריה</button>
+    </section>
+
+    <!-- ── CONTACT ── -->
+    <section class="panel" id="panel-contact">
+      <h1 class="panel-title">פרטי צור קשר</h1>
+      <p class="panel-subtitle">טקסטים שמופיעים בעמוד יצירת הקשר</p>
+
+      <div class="card">
+        <div class="card-title">תוכן הסקשן</div>
+        <div class="form-grid cols-1">
+          <div class="field">
+            <label class="field-label">כותרת משנה</label>
+            <input type="text" data-field="contact.subheading">
+            <span class="field-hint">מוצג מתחת לכותרת הראשית של דף יצירת הקשר</span>
+          </div>
+          <div class="field">
+            <label class="field-label">זמן תגובה</label>
+            <input type="text" data-field="contact.responseTime" placeholder="4 שעות">
+            <span class="field-hint">לדוגמה: "4 שעות" — מוצג כ"מגיבים תוך X"</span>
+          </div>
+          <div class="field">
+            <label class="field-label">טקסט כפתור צמוד</label>
+            <input type="text" data-field="contact.stickyText">
+            <span class="field-hint">הטקסט המופיע על הבאנר הצמוד בתחתית המסך</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── BLOG ── -->
+    <section class="panel" id="panel-blog">
+      <h1 class="panel-title">מאמרי בלוג</h1>
+      <p class="panel-subtitle">ניהול כרטיסי הבלוג המוצגים בדף הבלוג. ניתן להוסיף, לערוך ולמחוק.</p>
+      <div class="list-editor" id="blog-list"></div>
+      <button class="btn-add" onclick="addBlogPost()">+ הוסף מאמר</button>
     </section>
 
     <!-- ── SECURITY ── -->
@@ -518,6 +567,7 @@
     renderTestimonials();
     renderFaq();
     renderGallery();
+    renderBlogPosts();
   }
 
   /* ── Simple fields (data-field) ── */
@@ -770,6 +820,7 @@
     if (section === 'testimonials') renderTestimonials();
     if (section === 'faq') renderFaq();
     if (section === 'gallery') renderGallery();
+    if (section === 'blogPosts') renderBlogPosts();
   }
 
   /* ── Add items ── */
@@ -796,6 +847,101 @@
     const last = contentData.gallery.length - 1;
     document.getElementById(`gallery-${last}`)?.classList.add('open');
     document.getElementById(`gallery-${last}`)?.scrollIntoView({ behavior: 'smooth' });
+  }
+
+  /* ── Blog posts ── */
+  function renderBlogPosts() {
+    const c = document.getElementById('blog-list');
+    const items = contentData.blogPosts || [];
+    const typeOptions = [
+      { value: 'guide',   label: 'מדריך' },
+      { value: 'article', label: 'מאמר' }
+    ];
+    c.innerHTML = items.map((item, i) => `
+      <div class="list-item" id="blog-${i}">
+        <div class="list-item-header" onclick="toggleItem('blog-${i}')">
+          <span class="list-item-handle">⠿</span>
+          <div class="list-item-title">
+            ${esc(item.title)}
+            <div class="preview">${esc(item.typeLabel)} · ${esc(item.date)}</div>
+          </div>
+          <span class="list-item-chevron">▾</span>
+        </div>
+        <div class="list-item-body">
+          <div class="form-grid">
+            <div class="field">
+              <label class="field-label">סוג</label>
+              <select onchange="contentData.blogPosts[${i}].type=this.value; markDirty();">
+                ${typeOptions.map(o => `<option value="${o.value}"${item.type===o.value?' selected':''}>${o.label}</option>`).join('')}
+              </select>
+            </div>
+            <div class="field">
+              <label class="field-label">אייקון (אמוג'י)</label>
+              <input type="text" value="${esc(item.icon)}"
+                oninput="contentData.blogPosts[${i}].icon=this.value; markDirty();">
+            </div>
+            <div class="field">
+              <label class="field-label">תווית סוג (מדריך מלא / מאמר)</label>
+              <input type="text" value="${esc(item.typeLabel)}"
+                oninput="contentData.blogPosts[${i}].typeLabel=this.value; markDirty();">
+            </div>
+            <div class="field">
+              <label class="field-label">טקסט כפתור</label>
+              <input type="text" value="${esc(item.ctaText)}"
+                oninput="contentData.blogPosts[${i}].ctaText=this.value; markDirty();">
+            </div>
+            <div class="field span-2">
+              <label class="field-label">כותרת</label>
+              <input type="text" value="${esc(item.title)}"
+                oninput="contentData.blogPosts[${i}].title=this.value; markDirty(); updateItemTitle('blog-${i}', this.value);">
+            </div>
+            <div class="field span-2">
+              <label class="field-label">תיאור</label>
+              <textarea rows="3"
+                oninput="contentData.blogPosts[${i}].description=this.value; markDirty();">${esc(item.description)}</textarea>
+            </div>
+            <div class="field span-2">
+              <label class="field-label">קישור לעמוד</label>
+              <input type="text" value="${esc(item.url)}" placeholder="pages/articles/my-article.html"
+                oninput="contentData.blogPosts[${i}].url=this.value; markDirty();">
+              <span class="field-hint">נתיב יחסי מתיקיית שורש האתר</span>
+            </div>
+            <div class="field">
+              <label class="field-label">תאריך</label>
+              <input type="text" value="${esc(item.date)}" placeholder="ינואר 2025"
+                oninput="contentData.blogPosts[${i}].date=this.value; markDirty();">
+            </div>
+            <div class="field">
+              <label class="field-label">זמן קריאה (דקות)</label>
+              <input type="number" value="${item.readTime||0}"
+                oninput="contentData.blogPosts[${i}].readTime=Number(this.value); markDirty();">
+            </div>
+            <div class="field span-2">
+              <label class="field-label">מידע נוסף (אופציונלי)</label>
+              <input type="text" value="${esc(item.extra||'')}" placeholder="6 פרקים"
+                oninput="contentData.blogPosts[${i}].extra=this.value; markDirty();">
+              <span class="field-hint">יופיע בסוף שורת התאריך — לדוגמה: "6 פרקים"</span>
+            </div>
+          </div>
+          <div class="list-item-actions">
+            <button class="btn-delete" onclick="deleteItem('blogPosts', ${i})">🗑 מחק</button>
+          </div>
+        </div>
+      </div>`).join('');
+  }
+
+  function addBlogPost() {
+    if (!contentData.blogPosts) contentData.blogPosts = [];
+    contentData.blogPosts.push({
+      type: 'article', icon: '📄', typeLabel: 'מאמר',
+      title: 'מאמר חדש', description: '', url: '',
+      ctaText: 'קראו את המאמר ←', date: 'ינואר 2026', readTime: 5, extra: ''
+    });
+    markDirty();
+    renderBlogPosts();
+    const last = contentData.blogPosts.length - 1;
+    document.getElementById(`blog-${last}`)?.classList.add('open');
+    document.getElementById(`blog-${last}`)?.scrollIntoView({ behavior: 'smooth' });
   }
 
   /* ── Save ── */

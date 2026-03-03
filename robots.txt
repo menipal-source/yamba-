@@ -1,0 +1,21 @@
+# robots.txt — ימבה מגנטים
+# https://yambamagnetim.co.il
+
+User-agent: *
+Allow: /
+
+# Admin and login pages — block from indexing
+Disallow: /admin.html
+Disallow: /login.html
+Disallow: /admin/
+
+# Node.js scripts
+Disallow: /serve.mjs
+Disallow: /setup-admin.mjs
+Disallow: /screenshot.mjs
+
+# Assets directory
+Disallow: /assets/
+
+# Sitemap location
+Sitemap: https://yambamagnetim.co.il/sitemap.xml

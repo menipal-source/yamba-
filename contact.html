@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>צור קשר — ימבה מגנטים</title>
+  <meta name="description" content="צרו קשר עם ימבה מגנטים — טלפון, מייל, וואטסאפ. נשמח לענות על כל שאלה ולהכין הצעת מחיר מותאמת אישית תוך 24 שעות.">
+  <meta name="robots" content="index, follow">
+
+  <meta property="og:type"        content="website">
+  <meta property="og:locale"      content="he_IL">
+  <meta property="og:site_name"   content="ימבה מגנטים">
+  <meta property="og:url"         content="https://yambamagnetim.co.il/contact.html">
+  <meta property="og:title"       content="צור קשר — ימבה מגנטים">
+  <meta property="og:description" content="צרו קשר עם ימבה מגנטים — נשמח לענות על כל שאלה ולהכין הצעת מחיר מותאמת אישית.">
+  <meta property="og:image"       content="https://yambamagnetim.co.il/brand_assets/Asset%202.png">
+  <meta property="og:image:width"  content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt"    content="ימבה מגנטים — שירות מגנטים לאירועים">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card"        content="summary_large_image">
+  <meta name="twitter:title"       content="צור קשר — ימבה מגנטים">
+  <meta name="twitter:description" content="צרו קשר עם ימבה מגנטים — נשמח לענות על כל שאלה ולהכין הצעת מחיר מותאמת אישית.">
+  <meta name="twitter:image"       content="https://yambamagnetim.co.il/brand_assets/Asset%202.png">
+
+  <link rel="canonical" href="https://yambamagnetim.co.il/contact.html">
+
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.json">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "ראשי", "item": "https://yambamagnetim.co.il/" },
+      { "@type": "ListItem", "position": 2, "name": "צור קשר", "item": "https://yambamagnetim.co.il/contact.html" }
+    ]
+  }
+  </script>
+
+  <style>
+    .contact-section { padding: 8rem 0; }
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 400px;
+      gap: 6rem;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .contact-layout { grid-template-columns: 1fr; gap: 4rem; }
+    }
+
+    .contact-form-wrap h2 {
+      font-size: clamp(2.4rem, 3vw, 3.2rem);
+      font-weight: 700;
+      margin-bottom: 3.2rem;
+    }
+    .form-field { margin-bottom: 2rem; }
+    .form-label {
+      display: block;
+      font-size: 1.4rem;
+      font-weight: 500;
+      margin-bottom: 0.8rem;
+      color: rgba(255,255,255,0.85);
+    }
+    .form-input {
+      width: 100%;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 10px;
+      padding: 1.2rem 1.6rem;
+      font-family: inherit;
+      font-size: 1.5rem;
+      color: #fff;
+      transition: border-color 0.2s;
+      box-sizing: border-box;
+    }
+    .form-input::placeholder { color: rgba(255,255,255,0.3); }
+    .form-input:focus { outline: none; border-color: var(--pink-light); }
+    .form-input.invalid { border-color: #ef4444; }
+    .form-input option { background: #2a2a2a; color: #fff; }
+    .form-error {
+      display: block;
+      font-size: 1.2rem;
+      color: #ef4444;
+      margin-top: 0.5rem;
+      min-height: 1.6rem;
+    }
+    .form-textarea { min-height: 140px; resize: vertical; }
+    .form-submit { width: 100%; margin-top: 1rem; }
+    .form-success {
+      font-size: 1.6rem;
+      color: #4ade80;
+      margin-top: 1.6rem;
+      padding: 1.6rem 2rem;
+      background: rgba(74,222,128,0.1);
+      border: 1px solid rgba(74,222,128,0.25);
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    .contact-info-title {
+      font-size: clamp(2.4rem, 3vw, 3.2rem);
+      font-weight: 700;
+      margin-bottom: 2.4rem;
+    }
+    .contact-info-card {
+      display: flex;
+      gap: 1.6rem;
+      align-items: flex-start;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 12px;
+      padding: 2rem;
+      margin-bottom: 1.6rem;
+    }
+    .info-icon { font-size: 2.4rem; flex-shrink: 0; line-height: 1; }
+    .info-body { flex: 1; }
+    .contact-info-card h3 {
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+      color: rgba(255,255,255,0.7);
+    }
+    .contact-info-card a,
+    .contact-info-card p {
+      font-size: 1.6rem;
+      color: var(--pink-light);
+      margin: 0;
+      font-weight: 500;
+    }
+    .contact-info-card a:hover { text-decoration: underline; }
+    .contact-map-wrap {
+      margin-top: 2rem;
+      border-radius: 12px;
+      overflow: hidden;
+      height: 200px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.07);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+    .contact-map-wrap .map-icon { font-size: 3.2rem; }
+    .contact-map-wrap p {
+      font-size: 1.4rem;
+      color: rgba(255,255,255,0.5);
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav" id="mainNav">
+    <div class="nav-inner">
+      <a class="nav-logo" href="index.html">
+        <span class="logo-yamba">ימבה</span><span class="logo-mag">מגנטים</span>
+      </a>
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="index.html">ראשי</a></li>
+          <li><a href="gallery.html">גלריה</a></li>
+          <li><a href="packages.html">חבילות</a></li>
+          <li><a href="pricing.html">מחירים</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="about.html">אודות</a></li>
+          <li><a href="blog.html">בלוג</a></li>
+          <li><a href="contact.html" class="nav-cta">הצעת מחיר</a></li>
+        </ul>
+      </div>
+      <button class="nav-burger" id="navBurger" aria-label="תפריט" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="nav-mobile" id="navMobile">
+      <ul>
+        <li><a href="index.html">ראשי</a></li>
+        <li><a href="gallery.html">גלריה</a></li>
+        <li><a href="packages.html">חבילות</a></li>
+        <li><a href="pricing.html">מחירים</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="about.html">אודות</a></li>
+        <li><a href="blog.html">בלוג</a></li>
+        <li><a href="contact.html">צור קשר</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="main-content">
+
+  <!-- HEADER -->
+  <header class="page-header">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="ניווט">
+        <a href="index.html">ראשי</a>
+        <span class="breadcrumb-sep">›</span>
+        <span>צור קשר</span>
+      </nav>
+      <p class="page-header-label">💬 דברו איתנו</p>
+      <h1>צרו קשר<br><em>עם ימבה מגנטים</em></h1>
+      <p>נשמח לענות על כל שאלה ולהכין הצעת מחיר מותאמת אישית — תוך 24 שעות.</p>
+    </div>
+  </header>
+
+  <!-- CONTACT SECTION -->
+  <section class="contact-section">
+    <div class="container">
+      <div class="contact-layout">
+
+        <!-- FORM -->
+        <div class="contact-form-wrap">
+          <h2>שלחו לנו הודעה</h2>
+          <form class="contact-form" novalidate>
+
+            <div class="form-field">
+              <label class="form-label" for="name">שם מלא *</label>
+              <input class="form-input" id="name" name="name" type="text"
+                     placeholder="ישראל ישראלי" required minlength="2"
+                     autocomplete="name">
+              <span class="form-error" id="name-error" role="alert"></span>
+            </div>
+
+            <div class="form-field">
+              <label class="form-label" for="phone">טלפון *</label>
+              <input class="form-input" id="phone" name="phone" type="tel"
+                     placeholder="050-000-0000" required
+                     autocomplete="tel">
+              <span class="form-error" id="phone-error" role="alert"></span>
+            </div>
+
+            <div class="form-field">
+              <label class="form-label" for="email">אימייל</label>
+              <input class="form-input" id="email" name="email" type="email"
+                     placeholder="email@example.com"
+                     autocomplete="email">
+              <span class="form-error" id="email-error" role="alert"></span>
+            </div>
+
+            <div class="form-field">
+              <label class="form-label" for="event-type">סוג האירוע</label>
+              <select class="form-input" id="event-type" name="event-type">
+                <option value="">בחר סוג אירוע...</option>
+                <option value="wedding">חתונה</option>
+                <option value="bar-mitzvah">בר / בת מצווה</option>
+                <option value="birthday">יום הולדת</option>
+                <option value="corporate">אירוע חברה</option>
+                <option value="other">אחר</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label class="form-label" for="message">הודעה *</label>
+              <textarea class="form-input form-textarea" id="message" name="message"
+                        placeholder="ספרו לנו על האירוע — תאריך, מספר אורחים, מיקום..."
+                        required minlength="10"></textarea>
+              <span class="form-error" id="message-error" role="alert"></span>
+            </div>
+
+            <button type="submit" class="form-submit btn btn-primary">שליחת הודעה ←</button>
+            <div class="form-success" id="form-success" hidden>
+              ✓ ההודעה נשלחה! נחזור אליכם בקרוב 💜
+            </div>
+
+          </form>
+        </div>
+
+        <!-- INFO PANEL -->
+        <div class="contact-info">
+          <h2 class="contact-info-title">דרכי יצירת קשר</h2>
+
+          <div class="contact-info-card">
+            <span class="info-icon">📞</span>
+            <div class="info-body">
+              <h3>טלפון</h3>
+              <a href="tel:0544303339">054-430-3339</a>
+            </div>
+          </div>
+
+          <div class="contact-info-card">
+            <span class="info-icon">💬</span>
+            <div class="info-body">
+              <h3>וואטסאפ</h3>
+              <a href="https://wa.me/972544303339?text=שלום%2C%20אני%20מעוניין%20במגנטים%20לאירוע"
+                 target="_blank" rel="noopener">שלחו הודעה עכשיו</a>
+            </div>
+          </div>
+
+          <div class="contact-info-card">
+            <span class="info-icon">✉️</span>
+            <div class="info-body">
+              <h3>אימייל</h3>
+              <a href="mailto:yambamagnetim@gmail.com">yambamagnetim@gmail.com</a>
+            </div>
+          </div>
+
+          <div class="contact-info-card">
+            <span class="info-icon">📍</span>
+            <div class="info-body">
+              <h3>אזור פעילות</h3>
+              <p>גוש דן, השרון ומרכז הארץ</p>
+            </div>
+          </div>
+
+          <div class="contact-map-wrap" aria-label="אזור פעילות — גוש דן והמרכז">
+            <span class="map-icon">🗺️</span>
+            <p>גוש דן, השרון ומרכז הארץ</p>
+            <p>תל אביב, ראשון לציון, פתח תקווה, רמת גן ועוד</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="container">
+      <h2>יש לכם שאלות?<br><em>נשמח לעזור!</em></h2>
+      <p>צוות ימבה מגנטים זמין לענות על כל שאלה — גם לפני ההזמנה.</p>
+      <div class="cta-buttons">
+        <a href="https://wa.me/972544303339?text=שלום%2C%20אני%20מעוניין%20במגנטים%20לאירוע"
+           class="btn btn-primary" target="_blank" rel="noopener">וואטסאפ מיידי</a>
+        <a href="faq.html" class="btn btn-outline">שאלות נפוצות ←</a>
+      </div>
+    </div>
+  </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner container">
+      <div class="footer-brand">
+        <a class="nav-logo" href="index.html">
+          <span class="logo-yamba">ימבה</span><span class="logo-mag">מגנטים</span>
+        </a>
+        <p>שירות מגנטים מקצועי לאירועים — חתונות, בר/בת מצוות, ימי הולדת ואירועי חברה ברחבי גוש דן והמרכז.</p>
+      </div>
+      <div class="footer-col">
+        <h4>מדריכים</h4>
+        <ul>
+          <li><a href="pages/guides/complete-guide.html">המדריך המלא למגנטים</a></li>
+          <li><a href="pages/guides/wedding-planning-guide.html">מדריך תכנון לחתונה</a></li>
+          <li><a href="pages/guides/design-guide.html">מדריך עיצוב מגנטים</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>מאמרים</h4>
+        <ul>
+          <li><a href="blog.html">בלוג — כל התוכן ←</a></li>
+          <li><a href="pages/articles/how-to-choose.html">איך לבחור שירות מגנטים</a></li>
+          <li><a href="pages/articles/magnets-vs-photo-booth.html">מגנטים מול מצלמת רגע</a></li>
+          <li><a href="pages/articles/day-of-event-tips.html">טיפים ליום האירוע</a></li>
+          <li><a href="pages/articles/magnet-sizes-formats.html">גדלים ופורמטים</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>קטגוריות</h4>
+        <ul>
+          <li><a href="pages/categories/wedding.html">מגנטים לחתונה</a></li>
+          <li><a href="pages/categories/bar-mitzvah.html">מגנטים לבר/בת מצווה</a></li>
+          <li><a href="pages/categories/birthday.html">מגנטים ליום הולדת</a></li>
+          <li><a href="pages/categories/corporate.html">מגנטים לאירועי חברה</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>ערים</h4>
+        <ul>
+          <li><a href="pages/locations/tel-aviv.html">תל אביב</a></li>
+          <li><a href="pages/locations/holon.html">חולון</a></li>
+          <li><a href="pages/locations/bat-yam.html">בת ים</a></li>
+          <li><a href="pages/locations/rishon-lezion.html">ראשון לציון</a></li>
+          <li><a href="pages/locations/ramat-gan.html">רמת גן</a></li>
+          <li><a href="pages/locations/givatayim.html">גבעתיים</a></li>
+          <li><a href="pages/locations/hod-hasharon.html">הוד השרון</a></li>
+          <li><a href="pages/locations/kfar-saba.html">כפר סבא</a></li>
+          <li><a href="pages/locations/raanana.html">רעננה</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>פרטי קשר</h4>
+        <ul>
+          <li><a href="tel:0544303339">054-430-3339</a></li>
+          <li><a href="mailto:yambamagnetim@gmail.com">yambamagnetim@gmail.com</a></li>
+          <li><a href="https://wa.me/972544303339" target="_blank" rel="noopener">וואטסאפ</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2026 ימבה מגנטים. כל הזכויות שמורות.</p>
+      <div class="footer-legal">
+        <a href="pages/legal/privacy.html">מדיניות פרטיות</a>
+        <a href="pages/legal/terms.html">תנאי שימוש</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sticky CTA -->
+  <div class="sticky-cta" id="stickyCta">
+    <a href="tel:0544303339" class="btn btn-primary">התקשרו עכשיו</a>
+    <a href="https://wa.me/972544303339?text=שלום%2C%20אני%20מעוניין%20במגנטים%20לאירוע"
+       class="btn btn-outline" target="_blank" rel="noopener">וואטסאפ</a>
+  </div>
+
+  <a href="https://wa.me/972544303339?text=שלום%2C%20אני%20מעוניין%20במגנטים%20לאירוע"
+     class="whatsapp-btn" target="_blank" rel="noopener" aria-label="צור קשר בוואטסאפ">
+    <svg viewBox="0 0 24 24" fill="currentColor" width="28" height="28"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+
+  <!-- Form Validation (runs before main.js submit handler) -->
+  <script>
+  (function () {
+    var form = document.querySelector('.contact-form');
+    if (!form) return;
+
+    function showError(inputId, errorId, msg) {
+      var input = document.getElementById(inputId);
+      var err   = document.getElementById(errorId);
+      if (input) input.classList.add('invalid');
+      if (err)   err.textContent = msg;
+    }
+    function clearError(inputId, errorId) {
+      var input = document.getElementById(inputId);
+      var err   = document.getElementById(errorId);
+      if (input) input.classList.remove('invalid');
+      if (err)   err.textContent = '';
+    }
+
+    function validate() {
+      var valid = true;
+
+      // Name
+      var name = document.getElementById('name');
+      if (!name || !name.value.trim() || name.value.trim().length < 2) {
+        showError('name', 'name-error', 'נא להזין שם מלא (לפחות 2 תווים)');
+        valid = false;
+      } else {
+        clearError('name', 'name-error');
+      }
+
+      // Phone
+      var phone = document.getElementById('phone');
+      if (!phone || !phone.value.trim().match(/^[0-9\-\+\s]{7,}$/)) {
+        showError('phone', 'phone-error', 'נא להזין מספר טלפון תקין');
+        valid = false;
+      } else {
+        clearError('phone', 'phone-error');
+      }
+
+      // Email (optional — validate format only if filled)
+      var email = document.getElementById('email');
+      if (email && email.value.trim() && !email.value.trim().match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)) {
+        showError('email', 'email-error', 'נא להזין כתובת אימייל תקינה');
+        valid = false;
+      } else {
+        clearError('email', 'email-error');
+      }
+
+      // Message
+      var msg = document.getElementById('message');
+      if (!msg || !msg.value.trim() || msg.value.trim().length < 10) {
+        showError('message', 'message-error', 'נא להזין הודעה (לפחות 10 תווים)');
+        valid = false;
+      } else {
+        clearError('message', 'message-error');
+      }
+
+      return valid;
+    }
+
+    // Live validation on blur
+    ['name', 'phone', 'email', 'message'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.addEventListener('blur', validate);
+    });
+
+    form.addEventListener('submit', function (e) {
+      if (!validate()) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        var firstInvalid = form.querySelector('.invalid');
+        if (firstInvalid) firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+      // Valid — show success div after main.js runs
+      setTimeout(function () {
+        var success = document.getElementById('form-success');
+        if (success) success.hidden = false;
+      }, 100);
+    });
+  })();
+  </script>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>

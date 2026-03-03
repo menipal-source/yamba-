@@ -1,9 +1,9 @@
 {
   "business": {
     "name": "ימבה מגנטים",
-    "phone": "050-123-4567",
-    "email": "hello@yamba.co.il",
-    "whatsapp": "972501234567",
+    "phone": "054-430-3339",
+    "email": "yambamagnetim@gmail.com",
+    "whatsapp": "972544303339",
     "location": "פועלים בכל הארץ",
     "description": "צילום מגנטים לאירועים וחתונות. מגיעים אליכם, מצלמים ומדפיסים ברגע — כי כל חיוך ראוי להישמר."
   },
@@ -11,13 +11,13 @@
     "eyebrow": "צילום מגנטים לאירועים וחתונות",
     "heading": "הרגע שלך.",
     "headingEm": "לנצח.",
-    "subtitle": "מגיעים לאירוע שלכם — מצלמים, מעצבים ומדפיסים מגנטים בגודל אשראי ישירות על המקום. ",
+    "subtitle": "מגיעים לאירוע שלכם — מצלמים, מעצבים ומדפיסים מגנטים בהדפסה תרמית לכל אירוע עם חיוך ושירות ללא תחרות. ",
     "ctaPrimary": "לחבילות ומחירים",
     "ctaSecondary": "לגלריה",
     "trustBadges": [
-      "✓ 500+ אירועים מוצלחים",
-      "★ 4.9 דירוג ממוצע",
-      "⚡ מגנט תוך 60 שניות"
+      "✓ 1500+ אירועים מוצלחים",
+      "★ 9.9 דירוג ממוצע",
+      "⚡ מגנטים איכותיים ביותר"
     ]
   },
   "stats": [
@@ -310,5 +310,187 @@
     "subheading": "נשמח לשמוע מכם",
     "responseTime": "4 שעות",
     "stickyText": "מוכנים לזיכרון שיישמר לנצח?"
-  }
+  },
+  "blogPosts": [
+    {
+      "type": "guide",
+      "icon": "📖",
+      "typeLabel": "מדריך מלא",
+      "title": "המדריך המלא למגנטים לאירוע",
+      "description": "נקודת ההתחלה המושלמת — מה זה מגנטי אירוע, מה היתרונות, איזה סוג אירועים מתאים, כמה להזמין וכיצד מתנהל יום האירוע.",
+      "url": "pages/guides/complete-guide.html",
+      "ctaText": "קראו את המדריך ←",
+      "date": "ינואר 2025",
+      "readTime": 12,
+      "extra": "6 פרקים"
+    },
+    {
+      "type": "guide",
+      "icon": "💍",
+      "typeLabel": "מדריך מלא",
+      "title": "מדריך תכנון מגנטים לחתונה",
+      "description": "מדריך ספציפי לזוגות מתחתנים — מתי להזמין, כמה מגנטים צריך, כיצד לתאם עיצוב עם הוֵניו ומה לעשות ביום החתונה.",
+      "url": "pages/guides/wedding-planning-guide.html",
+      "ctaText": "קראו את המדריך ←",
+      "date": "ינואר 2025",
+      "readTime": 10,
+      "extra": "5 פרקים"
+    },
+    {
+      "type": "guide",
+      "icon": "🎨",
+      "typeLabel": "מדריך מלא",
+      "title": "מדריך עיצוב מגנטים — מהתמונה למוצר",
+      "description": "כיצד לבחור תמונה שתצא נפלא על מגנט, סגנונות עיצוב שעובדים, גדלים ופורמטים, וכיצד לאשר עיצוב לפני ההדפסה.",
+      "url": "pages/guides/design-guide.html",
+      "ctaText": "קראו את המדריך ←",
+      "date": "פברואר 2025",
+      "readTime": 8,
+      "extra": "5 פרקים"
+    },
+    {
+      "type": "article",
+      "icon": "✅",
+      "typeLabel": "מאמר",
+      "title": "איך לבחור שירות מגנטים לאירוע",
+      "description": "5 קריטריונים חשובים לבחירת ספק מגנטים — ציוד, מהירות, עיצוב, ניסיון ומחיר. מה לשאול לפני שמזמינים.",
+      "url": "pages/articles/how-to-choose.html",
+      "ctaText": "קראו את המאמר ←",
+      "date": "ינואר 2025",
+      "readTime": 5,
+      "extra": ""
+    },
+    {
+      "type": "article",
+      "icon": "⚔️",
+      "typeLabel": "מאמר",
+      "title": "מגנטים לעומת מצלמת רגע — מה עדיף?",
+      "description": "השוואה מקיפה בין שני סוגי התמונות הפופולריים לאירועים — עלות, איכות, חוויית האורחים ומה מתאים לאיזה אירוע.",
+      "url": "pages/articles/magnets-vs-photo-booth.html",
+      "ctaText": "קראו את המאמר ←",
+      "date": "ינואר 2025",
+      "readTime": 6,
+      "extra": ""
+    },
+    {
+      "type": "article",
+      "icon": "📋",
+      "typeLabel": "מאמר",
+      "title": "טיפים להכנת מקום המגנטים באירוע",
+      "description": "8 טיפים מעשיים ליום האירוע — איפה למקם את שולחן המגנטים, כמה מקום צריך, ואיך להכין את האורחים.",
+      "url": "pages/articles/day-of-event-tips.html",
+      "ctaText": "קראו את המאמר ←",
+      "date": "ינואר 2025",
+      "readTime": 4,
+      "extra": ""
+    },
+    {
+      "type": "article",
+      "icon": "📐",
+      "typeLabel": "מאמר",
+      "title": "גדלים ופורמטים של מגנטים — המדריך",
+      "description": "איזה גודל מגנט מתאים לאיזה אירוע? מגנט עגול, מלבני, ריבועי — יתרונות וחסרונות של כל פורמט.",
+      "url": "pages/articles/magnet-sizes-formats.html",
+      "ctaText": "קראו את המאמר ←",
+      "date": "פברואר 2025",
+      "readTime": 4,
+      "extra": ""
+    },
+    {
+      "type": "article",
+      "icon": "✡️",
+      "typeLabel": "מאמר",
+      "title": "מגנטים לבר מצווה — המדריך המלא",
+      "description": "כיצד להפוך את ה-בר מצווה לבלתי נשכח עם מגנטים מותאמים אישית — עיצוב, תכנון ורעיונות יצירתיים.",
+      "url": "pages/articles/bar-mitzvah-magnets-guide.html",
+      "ctaText": "קראו את המאמר ←",
+      "date": "פברואר 2025",
+      "readTime": 5,
+      "extra": ""
+    },
+    {
+      "type": "article",
+      "icon": "🌸",
+      "typeLabel": "מאמר",
+      "title": "מגנטים לבת מצווה — רעיונות ועיצוב",
+      "description": "רעיונות לעיצוב מגנטים לבת מצווה — ורוד, פרחים, כוכבים ועוד. איך ליצור מגנט שמשקף את האישיות.",
+      "url": "pages/articles/bat-mitzvah-magnets.html",
+      "ctaText": "קראו את המאמר ←",
+      "date": "פברואר 2025",
+      "readTime": 4,
+      "extra": ""
+    },
+    {
+      "type": "article",
+      "icon": "🎂",
+      "typeLabel": "מאמר",
+      "title": "מגנטים ליום הולדת — כל מה שצריך",
+      "description": "מדריך לאורגנייזר ימי הולדת — מגנטים כמתנה לאורחים, כמה להזמין ואיזה עיצוב עובד הכי טוב.",
+      "url": "pages/articles/birthday-magnets-guide.html",
+      "ctaText": "קראו את המאמר ←",
+      "date": "מרץ 2025",
+      "readTime": 4,
+      "extra": ""
+    },
+    {
+      "type": "article",
+      "icon": "🎉",
+      "typeLabel": "מאמר",
+      "title": "רעיונות יצירתיים למסיבות יום הולדת",
+      "description": "10 רעיונות מקוריים לאטרקציות ביום הולדת — מגנטים, בועות סבון, ציור פנים ועוד. כיצד ליצור חוויה בלתי נשכחת.",
+      "url": "pages/articles/birthday-party-ideas.html",
+      "ctaText": "קראו את המאמר ←",
+      "date": "מרץ 2025",
+      "readTime": 5,
+      "extra": ""
+    },
+    {
+      "type": "article",
+      "icon": "🏢",
+      "typeLabel": "מאמר",
+      "title": "מגנטים ממותגים לעסקים",
+      "description": "כיצד חברות ועסקים משתמשים במגנטים ממותגים לשיווק ולחיזוק המותג — ROI, יתרונות ומקרי בוחן.",
+      "url": "pages/articles/branded-magnets-business.html",
+      "ctaText": "קראו את המאמר ←",
+      "date": "מרץ 2025",
+      "readTime": 6,
+      "extra": ""
+    },
+    {
+      "type": "article",
+      "icon": "👔",
+      "typeLabel": "מאמר",
+      "title": "מגנטים לאירועי חברה — המדריך",
+      "description": "מדריך לאירועי חברה — מגנטים ממותגים, לוגו החברה על המגנט, וכיצד להפוך את האירוע לחוויה שיווקית.",
+      "url": "pages/articles/corporate-event-magnets.html",
+      "ctaText": "קראו את המאמר ←",
+      "date": "אפריל 2025",
+      "readTime": 5,
+      "extra": ""
+    },
+    {
+      "type": "article",
+      "icon": "🔢",
+      "typeLabel": "מאמר",
+      "title": "כמה מגנטים צריך לחתונה?",
+      "description": "המחשבון של ימבה — כיצד לחשב את מספר המגנטים הנכון לחתונה לפי מספר אורחים, חלוקה ותקציב.",
+      "url": "pages/articles/how-many-magnets-wedding.html",
+      "ctaText": "קראו את המאמר ←",
+      "date": "אפריל 2025",
+      "readTime": 4,
+      "extra": ""
+    },
+    {
+      "type": "article",
+      "icon": "💑",
+      "typeLabel": "מאמר",
+      "title": "מגנטים לחתונה — המדריך האולטימטיבי",
+      "description": "כל מה שזוגות צריכים לדעת על מגנטים לחתונה — הזמנה, עיצוב, תאום עם הוֵניו וחוויית האורחים.",
+      "url": "pages/articles/wedding-magnets-guide.html",
+      "ctaText": "קראו את המאמר ←",
+      "date": "אפריל 2025",
+      "readTime": 7,
+      "extra": ""
+    }
+  ]
 }
