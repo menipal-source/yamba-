@@ -132,6 +132,17 @@
     textarea { min-height: 100px; resize: vertical; line-height: 1.6; }
     .field-hint { font-size: 1.1rem; color: var(--text-muted); }
 
+    /* ── Body editor ── */
+    .body-editor-wrap { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .body-toolbar { display: flex; gap: 0.6rem; flex-wrap: wrap; padding: 0.8rem 1rem; background: rgba(255,255,255,0.04); border-bottom: 1px solid var(--border); }
+    .body-toolbar button { font-size: 1.2rem; padding: 0.4rem 0.9rem; border-radius: 6px; background: rgba(255,255,255,0.07); color: #fff; border: none; cursor: pointer; font-family: inherit; transition: background 0.15s; }
+    .body-toolbar button:hover { background: rgba(255,255,255,0.15); }
+    .body-toolbar .sep { width: 1px; height: 24px; background: var(--border); align-self: center; flex-shrink: 0; }
+    .body-textarea { width: 100%; min-height: 320px; resize: vertical; font-family: 'Courier New', monospace; font-size: 1.3rem; line-height: 1.7; padding: 1.2rem; background: transparent; color: #fff; border: none; outline: none; direction: rtl; }
+    .body-import-btn { font-size: 1.2rem; color: var(--text-muted); background: none; border: 1px solid var(--border); border-radius: 6px; padding: 0.4rem 1rem; cursor: pointer; transition: all 0.15s; }
+    .body-import-btn:hover { color: #fff; border-color: rgba(255,255,255,0.3); }
+    .body-char-count { font-size: 1.1rem; color: var(--text-muted); }
+
     /* ── Card / section divider ── */
     .card {
       background: var(--card); border: 1px solid var(--border);
@@ -922,6 +933,32 @@
                 oninput="contentData.blogPosts[${i}].extra=this.value; markDirty();">
               <span class="field-hint">יופיע בסוף שורת התאריך — לדוגמה: "6 פרקים"</span>
             </div>
+            <div class="field span-2">
+              <label class="field-label">תוכן המאמר <span style="font-weight:400;opacity:0.5">(HTML — אם ריק: תוכן הדף הסטטי יוצג)</span></label>
+              <div class="body-editor-wrap">
+                <div class="body-toolbar">
+                  <button type="button" onclick="bodyInsert(${i},'&lt;h2&gt;','&lt;/h2&gt;')">H2</button>
+                  <button type="button" onclick="bodyInsert(${i},'&lt;h3&gt;','&lt;/h3&gt;')">H3</button>
+                  <span class="sep"></span>
+                  <button type="button" onclick="bodyInsert(${i},'&lt;strong&gt;','&lt;/strong&gt;')"><b>B</b></button>
+                  <button type="button" onclick="bodyInsert(${i},'&lt;em&gt;','&lt;/em&gt;')"><i>I</i></button>
+                  <span class="sep"></span>
+                  <button type="button" onclick="bodyInsert(${i},'&lt;ul&gt;\n  &lt;li&gt;','&lt;/li&gt;\n&lt;/ul&gt;')">רשימה</button>
+                  <button type="button" onclick="bodyInsert(${i},'&lt;li&gt;','&lt;/li&gt;')">פריט</button>
+                  <span class="sep"></span>
+                  <button type="button" onclick="bodyInsert(${i},'&lt;p&gt;','&lt;/p&gt;')">§ פסקה</button>
+                  <button type="button" onclick="bodyInsert(${i},'&lt;a href=&quot;&quot;&gt;','&lt;/a&gt;')">קישור</button>
+                </div>
+                <textarea id="body-ta-${i}" class="body-textarea"
+                  oninput="contentData.blogPosts[${i}].body=this.value; markDirty(); document.getElementById('body-count-${i}').textContent=this.value.length+' תווים';"
+                  placeholder="השאר ריק להציג תוכן מהדף הסטטי. או הזן HTML של גוף המאמר..."
+                >${esc(item.body||'')}</textarea>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-top:0.6rem;gap:1rem">
+                <button class="body-import-btn" type="button" onclick="importBodyFromPage(${i})">⬇ ייבא תוכן מהדף הסטטי</button>
+                <span class="body-char-count" id="body-count-${i}">${(item.body||'').length} תווים</span>
+              </div>
+            </div>
           </div>
           <div class="list-item-actions">
             <button class="btn-delete" onclick="deleteItem('blogPosts', ${i})">🗑 מחק</button>
@@ -935,13 +972,54 @@
     contentData.blogPosts.push({
       type: 'article', icon: '📄', typeLabel: 'מאמר',
       title: 'מאמר חדש', description: '', url: '',
-      ctaText: 'קראו את המאמר ←', date: 'ינואר 2026', readTime: 5, extra: ''
+      ctaText: 'קראו את המאמר ←', date: 'ינואר 2026', readTime: 5, extra: '', body: ''
     });
     markDirty();
     renderBlogPosts();
     const last = contentData.blogPosts.length - 1;
     document.getElementById(`blog-${last}`)?.classList.add('open');
     document.getElementById(`blog-${last}`)?.scrollIntoView({ behavior: 'smooth' });
+  }
+
+  /* ── Body editor helpers ── */
+  function bodyInsert(idx, before, after) {
+    const ta = document.getElementById('body-ta-' + idx);
+    if (!ta) return;
+    const start = ta.selectionStart, end = ta.selectionEnd;
+    const sel = ta.value.substring(start, end);
+    const replacement = before + sel + after;
+    ta.value = ta.value.substring(0, start) + replacement + ta.value.substring(end);
+    ta.selectionStart = start + before.length;
+    ta.selectionEnd = start + before.length + sel.length;
+    ta.focus();
+    contentData.blogPosts[idx].body = ta.value;
+    const counter = document.getElementById('body-count-' + idx);
+    if (counter) counter.textContent = ta.value.length + ' תווים';
+    markDirty();
+  }
+
+  async function importBodyFromPage(idx) {
+    const post = contentData.blogPosts[idx];
+    if (!post || !post.url) { showToast('הגדר קישור לעמוד תחילה', 'error'); return; }
+    try {
+      const url = '/' + post.url.replace(/^\.\.\//, '');
+      const r = await fetch(url);
+      if (!r.ok) throw new Error('דף לא נמצא (' + r.status + ')');
+      const html = await r.text();
+      const doc = new DOMParser().parseFromString(html, 'text/html');
+      const bodyEl = doc.querySelector('.article-body, .guide-body');
+      if (!bodyEl) throw new Error('לא נמצא תוכן (.article-body / .guide-body)');
+      const ta = document.getElementById('body-ta-' + idx);
+      if (!ta) return;
+      ta.value = bodyEl.innerHTML.trim();
+      contentData.blogPosts[idx].body = ta.value;
+      const counter = document.getElementById('body-count-' + idx);
+      if (counter) counter.textContent = ta.value.length + ' תווים';
+      markDirty();
+      showToast('✓ תוכן יובא בהצלחה מ-' + post.url.split('/').pop(), 'success');
+    } catch (e) {
+      showToast('שגיאה בייבוא: ' + e.message, 'error');
+    }
   }
 
   /* ── Save ── */

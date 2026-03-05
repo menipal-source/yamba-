@@ -172,3 +172,25 @@
   });
 
 })();
+
+/* ── Article body injection from CMS ───────────────── */
+(function () {
+  var articleBody = document.querySelector('.article-body, .guide-body');
+  if (!articleBody) return;
+  fetch('/api/content')
+    .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+    .then(function (data) {
+      var posts = data.blogPosts || [];
+      var path = window.location.pathname;
+      var post = null;
+      for (var k = 0; k < posts.length; k++) {
+        if (!posts[k].url) continue;
+        var slug = posts[k].url.split('/').pop();
+        if (path.endsWith(slug)) { post = posts[k]; break; }
+      }
+      if (post && post.body && post.body.trim()) {
+        articleBody.innerHTML = post.body;
+      }
+    })
+    .catch(function () { /* silent fail — static HTML stays */ });
+}());
